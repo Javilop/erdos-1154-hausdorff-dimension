@@ -1,4 +1,4 @@
-name: Article and finite Lean lemmas
+name: Article and Lean proof components
 'on':
   push:
     branches: [main]
@@ -21,11 +21,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
       - run: bash checks/build.sh
   formal:
-    name: Finite lemmas in Lean, axiom checks and kernel replay
+    name: Lean components, 38 axiom reports and fresh replay
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
       LEAN_NUM_THREADS: 2
+      REPLAY_IMPORTS: 1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -36,10 +37,9 @@ jobs:
         run: |
           set -euo pipefail
           lean --version | grep -F 'version 4.36.0'
-          lake exe cache get $(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}
-            $1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' FiniteCore.lean)
+          lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' FiniteCore.lean TwoInputs.lean Dimension.lean | sort -u)
           mkdir -p logs
-          lake build FiniteCore 2>&1 | tee logs/build.txt
+          lake build 2>&1 | tee logs/build.txt
           bash ci/check.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()

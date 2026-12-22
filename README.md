@@ -1,7 +1,7 @@
 # A model with no real subring of intermediate Hausdorff dimension
 
 **Javi Lopez · 22 December 2026**  
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Finite Lean proofs](formal/README.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Lean guide](formal/README.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
 
 [Erdős #1154](https://www.erdosproblems.com/1154) asks which Hausdorff dimensions a subring or subfield of the real numbers can have. Can one obtain every value between zero and one? Even the case of dimension one half distinguishes the two models in this paper.
 
@@ -16,11 +16,23 @@ A real subring contains every value of $ux+v$ when all three inputs lie in the r
 
 The key statement is Theorem 11. Sections 2–4 analyze pairs of separated inputs and prove the finite-table argument. Sections 5–6 pass it through a countable support iteration. Section 7 reflects the parameters and proves the bound, including the case of sets first appearing in the final model. It also gives an expansion consequence for arbitrary sets.
 
+### One example, without set-theory terminology
+
+Suppose you want half a dimension. The rational numbers are too small and the whole real line is too large. A fractal can have exactly the right dimension, but adding, subtracting or multiplying two of its numbers may take you outside it. A ring has to survive **every** one of those operations. A field must also allow division by nonzero members.
+
+In one model of the usual axioms, Mauldin's result gives a field of dimension one half. In the model proposed here, a ring of that dimension would have at least $3/2$ dimensions of pairs. Evaluating its affine functions on the ring would then give at least $3/4$ of a dimension of outputs. Every output has to stay inside the original half-dimensional set. That is impossible. The difficult part is constructing a model where the output bound holds for every possible choice of the ring.
+
+If both models exist relative to the consistency of ZFC, the axioms alone cannot decide the question.
+
 ### Scope of verification
 
-The forcing construction, persistence under iteration, reflection, dimension estimates and the resulting independence claim are proved in writing. The two existential assertions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1154.lean) and a relative consistency statement have different logical forms.
+The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. The PDF is unchanged. This repository expands the Lean coverage to 38 axiom reports and eight tests with altered statements.
 
-[FiniteCore.lean](formal/FiniteCore.lean) formalizes finite ingredients only. The [Lean guide](formal/README.md) specifies their hypotheses, the 13 axiom checks, two negative controls and fresh kernel replay. A successful workflow verifies the document and these finite statements. It cannot certify the entire mathematical argument.
+* [FiniteCore](formal/FiniteCore.lean) covers option norms, game alternatives and finite counting.
+* [TwoInputs](formal/TwoInputs.lean) proves a quantitative bound for closed grid squares using separation and modular arithmetic.
+* [Dimension](formal/Dimension.lean) proves the zero-dimensional slalom bound in Mathlib and derives the dichotomy and both negative conclusions **conditional on** the planar estimate and the trapping property. The [Lean guide](formal/README.md) states the exact boundary.
+
+The forcing construction, its preservation and reflection, and the independence argument are written mathematics. The two assertions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1154.lean) and a proof about what ZFC can decide have different logical forms. A successful workflow alone cannot establish independence.
 
 To check the files and rebuild the article in a temporary directory, use Python 3.10 or later, Poppler and either Tectonic or a LaTeX installation with pdfLaTeX.
 

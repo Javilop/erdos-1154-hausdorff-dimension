@@ -1,10 +1,12 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Order.Lattice.Nat
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Order.Lattice.Nat
 
 /-!
 # Finite lemmas for the slalom and finite games in Erdős problem 1154
@@ -18,6 +20,8 @@ the size or the structure of the alphabet is irrelevant.
 This file concerns finite statements. It does not formalize forcing,
 Hausdorff dimension, relative consistency, or the statements of problem 1154.
 -/
+
+@[expose] public section
 
 namespace Erdos1154
 open Finset
