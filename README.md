@@ -24,6 +24,24 @@ In one model of the usual axioms, Mauldin's result gives a field of dimension on
 
 If both models exist relative to the consistency of ZFC, the axioms alone cannot decide the question.
 
+## How the finite games control the forcing tail
+
+[Manuscript, §§2–7](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/882e62efed2ee207c0b87df227a4af3c02543182/paper.pdf)
+
+**Target (§6, Proposition 10).** Fix $\theta<\delta$ in the countable-support iteration. In $V[G_\theta]$ take bounded $Y\subset\mathbb R^2$ with $\dim_H Y>2t$ and a line code of exponent $0<t<1$. In $V[G_\delta]$, every real $x$ with $ux+v\in B$ for all $(u,v)\in Y$ lies in an integer translate of the zero-dimensional slalom set $Z(S^\theta)$. Keep the old points of $Y$ and evaluate the limsup code for $B$ on all final reals. Only the prefix model needs the dimension bound.
+
+**Game (§3, Theorem 6, proved in §§4.1–4.5).** Moves are ordered by coordinate first, then level. Dependencies are finite and strictly earlier. At most $k+1$ coordinates are active by level $k$. Require log norm at least $B_k/2$ eventually, uniformly on active histories (5), and exclusion of the input prefix from the first coordinate’s option eventually on every path (6), with one cutoff.
+
+* In group $\ell$, a HIT success records choices below level $\ell$ and word requirements at that level. Only higher levels are thinned. Restart higher groups while retaining all thinnings.
+* Lemma 5 and the marking rule (1)–(3) preclude $K$ successes in one epoch with the same separated pair and bucket. The $J_\ell+1$ batches use (6) to separate their inputs. Repetition of a bucket then bounds successes by fewer than $C_\ell$ in (8).
+* The restart product (9) costs $o(B_k)$. After stabilization, revisit each group once its finite dependency closure is final. The exceptional limsup has dimension at most $b'<\dim_H Y$. Choose **one** parameter outside it. Combining its late AVOID strategies retains norm at least $w/(2Q_k)$ and excludes all sufficiently late tests (2) on every surviving path.
+
+**Fusion and return (§§5.1–5.3, §6).** Fix a purported counterexample’s integer part $z$, shear parameters to $(u,v+zu)$ and decide the cutoff in (6). Lemmas 7 and 8 give finite readings with pure changes (11). Protect $\theta$ first. Fusion gives (5) uniformly and the full rate (10) separately at each coordinate. Every finite closed legal assignment is forceable. Freeze coordinates below $\theta$ in the prefix extension. Apply Theorem 6 there, with $\theta$ now least. A new violation would have an old finite closed witness. Name the thinning over the prefix. Lemma 9 preserves (10) on the original countable support. The resulting generic path contradicts membership in $B$.
+
+**Preservation (§5.4).** The ground model satisfies ZFC + CH. Fusion applied to countable ordinal sequences preserves $\omega_1$. For the chain condition at $\omega_2$, pass to a $\Delta$-system whose countable root is an initial segment of every support. CH bounds the number of root tables by $\aleph_1$. Two matching root tables allow the disjoint tails to be combined. Countable readings bound the final continuum from above, and one new real at each stage gives the reverse bound.
+
+**[Lean scope](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/882e62efed2ee207c0b87df227a4af3c02543182/formal/README.md).** Checks include finite incidence and game bounds, abstract batch, restart and simultaneous-strategy lemmas, one-tree reading and fusion, and dimension deductions conditional on `Trapping` and `PlanarEstimate`. The finite-protected-set iteration, forcing interpretation, Proposition 10, §7 reflection and independence remain written arguments.
+
 ### Scope of verification
 
 The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. The PDF is unchanged. This repository expands the Lean coverage to 79 axiom reports and 20 tests with altered statements.
