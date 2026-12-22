@@ -1,0 +1,1030 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A model with no real subring of intermediate Hausdorff dimension},pdfauthor={Javi Lopez with OpenAI Codex}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-1154-hausdorff-dimension}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 1154\quad / \quad SET THEORY AND ANALYSIS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Dimension of real subrings}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez \enspace / \enspace OpenAI Codex \qquad\href{\repo}{\color{teal}Source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\cnt}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\rst}{\mathbin{\upharpoonright}}
+\newcommand{\pred}{\operatorname{pred}}
+\newcommand{\Hit}{\textsc{Hit}}
+\newcommand{\Avoid}{\textsc{Avoid}}
+\newcommand{\limsupset}{\operatorname{Lim}}
+\newcommand{\wt}{\operatorname{w}}
+\newcommand{\Succ}{\operatorname{succ}}
+\newcommand{\ZF}{\mathsf{ZFC}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\name}[1]{\dot{#1}}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\emergencystretch=1.25em
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} A model with no real subring of\\[3pt]
+intermediate Hausdorff dimension\par}
+\vspace{7pt}
+{\large Javi Lopez\par}
+\vspace{3pt}
+{\small With OpenAI Codex \quad $\cdot$ \quad 22 December 2026\par}
+\end{center}
+\begin{abstract}
+We give a relative consistency proof that every subring of the reals has
+Hausdorff dimension zero or one, with no definability assumption. Together
+with the theorem of Mauldin under the continuum hypothesis, this gives
+independence of both assertions in Erd\H os problem 1154. In the negative
+model, a parameter set of large dimension at an intermediate stage
+restricts the real numbers that can send all its affine forms into a
+fixed small set. A finite game makes this restriction persist through a
+countable support iteration. In the same model every set $A$ of
+dimension $0<a<1$ satisfies $\HH(AA+AA+A)\ge\min(5a/4,(1+a)/2)$.
+The analytic input is the planar Furstenberg set theorem of Ren and Wang.
+\end{abstract}
+
+\section{The result}
+Write $\HH$ for Hausdorff dimension. Erd\H os asked whether every number
+in $[0,1]$ is the dimension of a ring or field in $\R$ \cite{E}. The two
+assertions are distinguished in \cite{FC}. Walsberg \cite{Wal} explicitly
+asked about the consistency of the dimension dichotomy for arbitrary
+subfields. The result below applies even to rings without~$1$.
+
+\begin{theorem}\label{main}
+Over a ground model of $\ZF+\CH$ there is a cardinal-preserving forcing
+extension with $2^{\aleph_0}=\aleph_2$ in which
+\[
+  \HH R\in\{0,1\}\quad\text{for every subring }R\subseteq\R .
+\]
+\end{theorem}
+
+\begin{corollary}\label{ind}
+If $\ZF$ is consistent, each of the following is independent of $\ZF$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every $a\in[0,1]$ occurs as the Hausdorff dimension of a subring of $\R$.
+\item Every $a\in[0,1]$ occurs as the Hausdorff dimension of a subfield of $\R$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+G\"odel's constructible universe gives the relative consistency of
+$\CH$. Mauldin \cite{M} proves (ii) under $\CH$, hence also (i).
+Theorem~\ref{main} gives their simultaneous failure, already at $a=1/2$.
+The endpoints are realized by $\Q$ and $\R$ in either model.
+\end{proof}
+
+Edgar and Miller \cite{EM} proved a stronger dichotomy for analytic
+subrings, in which the positive-dimensional ring is all of $\R$.
+We make no such identification in Theorem~\ref{main}. Lin \cite{Lin}
+has observed a different route to a dichotomy under strong Turing
+determinacy in $\mathsf{ZF}$. Our extension satisfies full choice.
+The dimension
+growth argument below is related to the uses of the Ren--Wang theorem
+by Wang \cite{W} and Goto \cite{G}. We apply it to the full Cartesian
+square of a ring without assuming closure under any coding operation.
+
+\paragraph{Idea of the proof.}
+A ring $R$ of intermediate dimension $a$ would give a set $R^2$ of
+parameters of dimension strictly greater than $2a$. For each $x\in R$
+all the values $ux+v$, as $(u,v)$ runs over those parameters, lie
+in $R$. Fix a small cover of $R$ and reflect enough parameters to an
+earlier stage. Two separated inputs that hit this cover at comparable
+precisions sharply limit the possible parameters. The forcing exploits
+this observation by making many separated trials. Different trials can
+hit at different precisions, and the name of the input may use
+arbitrarily late generic coordinates. Sections~\ref{sec:table}
+and~\ref{sec:game} handle both difficulties with finite choices.
+We then prove the required reading property of the forcing and carry
+out the reflection argument.
+
+\section{Parameters and two separated inputs}\label{sec:params}
+All logarithms are to base two. A dyadic cell of level $n$ in
+$\R^h$ is a product of dyadic intervals of length $2^{-n}$. We can
+use closed cells, counting all boundary overlaps. For $b>0$, a
+\emph{code of exponent $b$} is a sequence of lists of at most
+$\floor{2^{bn}}$ such cells at each level $n\ge1$. It represents the
+limsup of their unions. In any extension the lists are unchanged and
+the limsup is evaluated on all reals of that extension.
+
+\begin{lemma}\label{code}
+Every set of dimension less than $b$ is contained in a set given by
+a code of exponent $b$. Each such code represents a set of
+dimension at most $b$.
+\end{lemma}
+\begin{proof}
+Use covers of arbitrarily small mesh with summable total $b$-cost as
+small as desired. A set of positive diameter $r$ meets at most a
+constant number of dyadic cells of side in $[r,2r)$, and singletons
+can be covered at arbitrary small cost. Make the sum of the $b$-powers
+of the side lengths over all covers less than one. Grouping by level
+gives the lists and covering at arbitrarily fine scales gives the
+limsup assertion. Conversely, for $b'>b$ the tail cost is bounded by
+a constant times a tail of $\sum_n 2^{(b-b')n}$.
+\end{proof}
+
+\begin{lemma}\label{growth}
+If $R$ is a subring of $\R$ and $0<a=\HH R<1$, then
+\[
+ D=\HH(R\times R)\ \ge\ \min(3a,1+a)>2a.
+\]
+\end{lemma}
+\begin{proof}
+For each $y=(u,v)\in R^2$ the line with equation $z=ux+v$
+meets $R^2$ in a set containing the bi-Lipschitz image
+$\{(x,ux+v):x\in R\}$ of $R$. The line parameterization is
+bi-Lipschitz on each bounded parameter box in the usual affine-line
+metric. Indeed the direction angle and signed offset there are
+$\arctan u$ and $v/\sqrt{1+u^2}$, with bounded derivatives for the
+map and its inverse on the relevant charts. Thus the family of lines
+has dimension $D$ by countable stability. Theorem~1.1 of Ren and Wang
+\cite{RW} gives
+\[
+ D\ge\min\{a+D,(3a+D)/2,a+1\}.
+\]
+The theorem uses arbitrary sets and line families. One may take
+exponents approaching $a$ and $D$ from below. Since $a+D>D$, the
+claimed bound follows.
+\end{proof}
+
+Fix a code on the line of exponent $t\in(0,1)$, with unions $O_n$,
+and a bounded box $[-C,C]^2$ of parameters. Let $d>2t$. Take
+$q>1$, $0<\epsilon<1$ and $b,b'$ with
+\begin{equation}\label{exps}
+  2qt+4\epsilon<b<b'<d .
+\end{equation}
+Use sufficiently large consecutive integers $j$, let $m=\floor{q^j}$
+and group the indices $m\le n<\floor{q^{j+1}}$ into a \emph{bucket}
+indexed by $m$. In this section $x$ ranges over $[0,1]$. Let $x_m$
+be its truncation to $\ceil{qm}+3$ binary places, using the given
+binary expansion. We say $x$ hits $y=(u,v)$ in bucket $m$ if
+\begin{equation}\label{hit}
+ \operatorname{dist}(u x_m+v,O_n)\le (C+1)2^{-m}
+ \quad\text{for some }n\text{ in the bucket},
+\end{equation}
+where the distance to the empty set is infinite. An actual membership
+$ux+v\in O_n$ implies this test.
+
+\begin{lemma}[Two-hit bound]\label{pair}
+For a pair of mesh inputs $x_m,x'_m$ at distance at least
+$2^{-\epsilon m}/2$, the parameters passing \eqref{hit} for both
+inputs meet at most $2^{bm}$ dyadic squares of level $m$ for all
+sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+A bucket has at most $O(m2^{qtm})$ target intervals, each of length
+$O_C(2^{-m})$ after enlargement. The map
+$(u,v)\mapsto(ux_m+v,ux'_m+v)$ has inverse of norm
+$O(2^{\epsilon m})$. Thus each pair of target intervals requires
+$O_C(2^{2\epsilon m})$ squares, including all those meeting the
+boundary. Equation~\eqref{exps} absorbs the polynomial factor and
+constants.
+\end{proof}
+
+Let $I$ be any nonempty sublist of the ordered separated mesh pairs in
+Lemma~\ref{pair}. Mark those level-$m$ parameter squares meeting the
+two-hit sets of at least $2^{-(b'-b)m}|I|$ members of $I$. At most
+$2^{b'm}$ squares are marked, by summing incidences. Choosing a
+parameter outside the marked squares and retaining only pairs hitting
+it twice reduces the size of the list by a factor at most
+$2^{-(b'-b)m}$. Start with all separated pairs and perform this
+operation $K$ times. For any fixed integer
+\begin{equation}\label{K}
+ K>(2q+2)/(b'-b)
+\end{equation}
+the resulting list must be empty, since the initial size is at most
+$2^{2qm+O(1)}$. An empty list requires no marks.
+\section{Slaloms and systems of finite tables}\label{sec:table}
+
+Take $N_0=2^{16}$, $N_{k+1}=2^{N_k}$ and $B_k=\sqrt{N_k}$.
+At level $k$ a \emph{word} is a binary sequence of length $N_k$.
+An \emph{option} is a set of at most $2^{B_k}$ words. A sequence
+of options $S_k$ is a slalom. Its represented set $Z(S)$ is the
+limsup of the closed dyadic intervals for the words in $S_k$.
+It has dimension zero since $\sum_k 2^{B_k-cN_k}<\infty$ for
+every $c>0$.
+
+For a family $\mathcal A$ of options at one level set
+\[
+ \wt(\mathcal A)=
+ \min\bigl\{\cnt D:D\text{ is a set of words and }
+                    D\nsubseteq S\text{ for every } S\in\mathcal A\bigr\}.
+\]
+Thus $\wt(\varnothing)=0$, and the family of all options has norm
+$2^{B_k}+1$. The norm is monotone and
+\begin{equation}\label{norm}
+\begin{aligned}
+ \wt(\mathcal A\cup\mathcal B)&\le\wt(\mathcal A)+\wt(\mathcal B),\\
+ \wt(\{S\in\mathcal A:D\subseteq S\})&\ge\wt(\mathcal A)-\cnt D .
+\end{aligned}
+\end{equation}
+For the first inequality unite two witnessing sets. For the second,
+adjoin $D$ to a witness for the restricted family. In particular a
+requirement of size less than the norm can be met by some option.
+
+\paragraph{The order of choices.}
+Fix a nonempty countable well-ordered set $I$ of coordinates with
+least member $i_*$. A move is a pair $(i,k)\in I\times\omega$.
+The order is lexicographic, \emph{coordinate first}. A move of level
+$k$ offers a nonempty family of options at level $k$. This family is
+given by a finite table depending on the options actually selected at
+finitely many earlier moves. A legal path makes one permitted choice
+at every move. We need tables only on legal histories. Each finite set
+of moves has finite closure under the dependencies. Otherwise, finite
+branching would give an infinite descending chain. Thus a legal
+assignment on a finite dependency-closed set extends to a path by
+well-ordered recursion.
+
+A reading of $x$ gives its binary digits by finite tables of choices.
+Each finite prefix depends on finitely many moves. A thinning keeps
+only nonempty subfamilies, by tables which may use additional finite
+dependencies on earlier moves. It leaves the reading unchanged.
+
+For each $i$ there is an activation level $L_i$, with
+$\cnt{\{i:L_i\le k\}}\le k+1$. Before activation the move is
+deterministic given the earlier choices. We require that for all large
+$k$, at every active move $(i,k)$ on every legal history,
+\begin{equation}\label{rate}
+ \log\wt(\mathcal A)\ge B_k/2.
+\end{equation}
+The loss of a thinning at a move is the decrease in log norm on a
+surviving history, comparing the original and new families along that
+history.
+
+\paragraph{Separation supplied by the first coordinate.}
+Write $S_k$ for the selection at $(i_*,k)$.
+Suppose that, for some $k_0$, every legal path satisfies
+\begin{equation}\label{avoidword}
+ x\rst N_k\notin S_k\qquad (k\ge k_0),
+\end{equation}
+where $x\rst N_k$ denotes the prefix in the given reading. Only this
+finite-prefix exclusion is used. No uniqueness of binary expansions
+at dyadic rationals is required.
+
+\begin{theorem}[Table lemma]\label{table}
+Assume \eqref{rate} and \eqref{avoidword}. Let $Y\subseteq[-C,C]^2$
+have $\HH Y>2t$, and use the code of exponent $t$ in
+Section~\ref{sec:params}. There are a single $(u,v)\in Y$ and
+a thinning with loss $o(B_k)$ uniformly in the coordinate and history
+at level $k$ such that every remaining path satisfies
+\[
+ ux+v\notin O_n\qquad\text{for all sufficiently large }n,
+\]
+with a common cutoff.
+\end{theorem}
+
+\section{Proof of the table lemma}\label{sec:game}
+
+Choose $d$ with $2t<d<\HH Y$, and constants as in
+\eqref{exps} and \eqref{K}. Fix $A>4/\epsilon$.
+Group $\ell$ consists of the buckets with
+$AN_\ell\le m<AN_{\ell+1}$. Its size $J_\ell$ is $O(N_\ell)$,
+since the bucket endpoints grow geometrically.
+Use all groups from a sufficiently large $\ell_0$ onward. This
+covers every sufficiently large precision. Require
+$\ell_0\ge\max(k_0,L_{i_*})$ and the estimates in \eqref{rate}
+at every level from $\ell_0$ onward.
+
+\subsection{How many choices must be kept?}
+Let $H_\ell$ be the product of the full numbers of options at all
+active moves of levels $k<\ell$. This counts even inconsistent
+selections. There are at most $k+1$ active coordinates at level $k$
+and at most $(2^{N_k}+1)^{2^{B_k}}$ options at one move. Hence
+\begin{equation}\label{smallh}
+ \log H_\ell=O(\ell^2 N_{\ell-1}2^{B_{\ell-1}})
+             \le N_\ell^{o(1)} .
+\end{equation}
+Set
+\begin{equation}\label{CQ}
+ C_\ell=KJ_\ell^3H_\ell^2+1,\qquad
+ Q_\ell=2^{N_\ell^{1/4}} .
+\end{equation}
+For large $\ell$ we have $C_\ell/Q_\ell<1/4$, and
+$3J_\ell H_\ell<2^{B_\ell/3}/4$. We will also use
+\begin{equation}\label{loss}
+ 2\log Q_k\prod_{\ell_0\le j<k}(1+C_j)=o(B_k).
+\end{equation}
+Indeed, for large $j$, $\log(1+C_j)\le N_j^{1/4}$, whose sum
+through $k-1$ is $o(N_{k-1})$. The product is at most
+$2^{o(N_{k-1})}=N_k^{o(1)}$. These estimates hold uniformly for
+large enough starting index, since shortening the product only
+improves the bound.
+
+\subsection{A game for one parameter and one group}
+Fix the current tables, $\ell$ and $y\in Y$. Use all the moves needed
+to read the tests \eqref{hit} in this group, together with $(i_*,\ell)$,
+closing under the current dependencies. Play these finitely many
+moves in their given order. At an inactive move the unique option
+is taken. At an active move of level $k$ write $\mathcal A$ for the
+current family and $w=\wt(\mathcal A)$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $k<\ell$, \Hit{} selects an option freely.
+\item If $k=\ell$, \Avoid{} chooses a subfamily of norm at least
+$w/Q_\ell$, and \Hit{} selects a member of that subfamily.
+\item If $k>\ell$, \Avoid{} specifies a set $D$ of at most
+$\floor{w/Q_k^2}$ words, and \Hit{} selects any member of
+$\mathcal A$ containing $D$.
+\end{enumerate}
+The terminal win for \Hit{} is at least one hit in group $\ell$ for
+$y$. An option satisfying the requirement in (3) exists by
+\eqref{norm}. Backward induction labels a history by its winner.
+The labels depend only on the previous actual selections because
+these determine the subsequent tables and the terminal tests.
+
+At a history won by \Hit{}, we use the following consequences.
+\begin{itemize}
+\item At $k<\ell$ one can record a winning selection.
+\item At $k=\ell$ the family of losing selections has norm strictly
+less than $w/Q_\ell$. A witness $D$ in the definition of its norm
+therefore has size $<w/Q_\ell$, and every option in $\mathcal A$
+containing $D$ wins.
+\item At $k>\ell$ the family of winning selections has norm
+$>\floor{w/Q_k^2}$. Indeed it can accommodate every allowed $D$.
+Keeping just this family costs at most $2\log Q_k$ in log norm.
+\end{itemize}
+At a history won by \Avoid{}, every selection works at $k<\ell$.
+At $k=\ell$ a subfamily with the stated norm works, and at $k>\ell$
+a requirement of the indicated size works. In each case all permitted
+next selections keep the win for \Avoid{}.
+
+\subsection{Successes and restarts}\label{sec:success}
+Visit each group infinitely often, for instance by successive longer
+initial segments. Each group has a list, initially empty, of successful
+parameter choices since its last restart. Call this period an epoch.
+At a visit to group $\ell$ do the following.
+
+For each bucket $m$ in the group and each sublist of at most $K$
+positions of the current list, take all separated mesh pairs in
+Lemma~\ref{pair} that hit every parameter in the sublist twice at
+that bucket. Use the marking rule after the lemma on this set of
+pairs. The empty sublist starts from all separated pairs. Marked
+squares for all these choices are the exceptions at this visit.
+
+If some $y\in Y$ outside the exceptions wins for \Hit{}, choose one
+such $y$ and record a success. Apply the three \Hit{} rules above at
+all winning histories, recording the choices below level $\ell$ and
+the requirements at level $\ell$, and \emph{actually thinning} only
+at levels $k>\ell$. Leave losing histories unchanged. For a thinned
+move, dependence on the earlier moves of this game is finite and
+respects the order. The recorded rules now guarantee a hit on any
+remaining path that follows them. This guarantee continues to hold
+under further thinning on paths that still follow those rules.
+
+Append $y$ to group $\ell$'s list and restart every group of larger
+index, clearing its list and records but retaining every thinning.
+If there is no such $y$, make no change. Within one epoch of
+group $\ell$, no options at levels $k\le\ell$ are thinned at any
+surviving history. In that epoch no separated mesh pair at any one
+bucket can give double hits for $K$ selected positions. In fact, when
+the next of those positions was chosen, the marking rule was applied
+to the sublist of all preceding ones among them. This gives exactly
+the $K$ successive reductions in \eqref{K}. This argument also allows
+repetitions of a parameter.
+
+\subsection{The bound within an epoch}\label{sec:batches}
+At all times the games are well defined even with mere positivity
+of the norms. In particular $\floor{w/Q_k^2}<w$ for $w>0$.
+We prove by induction on $\ell$, for the whole run, that there are
+fewer than $C_\ell$ successes per epoch at group $\ell$.
+
+Suppose this holds for $j<\ell$. The total number of successes at
+those groups through any finite time is at most
+$\prod_{\ell_0\le j<\ell}(1+C_j)-1$. Indeed the number of epochs
+for the next index is at most one plus the preceding total. Only
+these lower groups can thin a move at level $\ell$, each time at
+cost at most $2\log Q_\ell$. By \eqref{loss} choose $\ell_0$ so
+large that the loss at level $\ell$ is less than $B_\ell/6$ in
+this estimate for every $\ell\ge\ell_0$. Thus every active norm
+at level $\ell$ is still at least $2^{B_\ell/3}$ by \eqref{rate}.
+For $\ell=\ell_0$ there is no preceding loss. No estimate on later
+levels is needed in this induction step.
+
+Suppose group $\ell$ reaches $C_\ell$ successes in one epoch. At any
+active move of level $\ell$ take the union of the recorded requirements
+for those successes at this history, using an empty requirement where
+a rule is not called for. The total size is at most $C_\ell w/Q_\ell<w/4$
+since the family here has not been thinned during the epoch.
+
+At each move of level $k\ge\ell$ choose a deterministic continuation
+given the preceding selections, respecting that union when $k=\ell$.
+Let the active choices below level $\ell$ vary freely. The resulting
+collection of paths, called a batch, has size at most $H_\ell$.
+Indeed all other choices are determined by those selections, by
+well-ordered recursion. For each recorded success some path in this
+batch hits its parameter. At the moves below $\ell$ follow that
+success's recorded choices when called for. At level $\ell$ the
+requirements have been respected, and above it the actual thinnings
+already enforce the winning moves. This reasoning is in the order
+of play, even when a low level in a later coordinate comes after
+high levels in earlier coordinates.
+
+Make $J_\ell+1$ batches in succession. At the move $(i_*,\ell)$ in
+each new batch, additionally require the option to contain all
+length-$N_\ell$ prefixes of the inputs in earlier batches, and the
+immediate neighbors of those words in binary order when present.
+There are at most $3J_\ell H_\ell<w/4$ additional requirements.
+Inequality~\eqref{norm} ensures a legal choice. By \eqref{avoidword}
+any two inputs in distinct batches are at distance at least
+$2^{-N_\ell}$, including at binary endpoints. Their truncations for
+any bucket in the group are separated by at least
+$2^{-\epsilon m}/2$ for large $\ell$.
+
+For each success choose a hitting path and bucket in each batch.
+Two batches repeat a bucket. The number of possible choices of a
+bucket, two batches in increasing order and one path in each is at most
+\[
+ J_\ell\binom{J_\ell+1}{2}H_\ell^2
+       \le J_\ell^3H_\ell^2 .
+\]
+By \eqref{CQ} some one choice works for at least $K$ positions.
+The corresponding separated mesh pair contradicts
+Section~\ref{sec:success}. This proves the epoch bound.
+
+\subsection{Stabilization and simultaneous avoidance}
+The induction proves \eqref{loss} is a uniform upper bound for
+the cumulative loss from all the visits. No level below $\ell_0$
+is changed. Each move's table is modified only finitely often. The stabilized
+tables still have finite dependencies on earlier moves. For one group
+take the closure of the moves reading its tests and $(i_*,\ell)$
+under the final dependencies. This closure is finite, so after
+some stage all its tables and their dependency lists are final. The group list
+also stabilizes by the bounds on restarts and successes. At a later
+visit to this group there is no success. Consequently \Avoid{} wins
+in the stabilized tables for every parameter outside the final
+exceptions for this group.
+
+For each bucket $m$ the final exceptions are covered by at most
+\[
+ (1+C_\ell)^{K+1}2^{b'm} \le 2^{(b'+o(1))m}
+\]
+squares of level $m$, using \eqref{smallh} and $m\ge AN_\ell$.
+Their limsup has dimension at most $b'<\HH Y$. Fix one $y\in Y$
+outside all exceptions from some group onward.
+
+Enforce its winning \Avoid{} strategies for all these groups at once.
+At a move of level $k$ use the subfamily from group $k$ of norm at
+least $w/Q_k$, or the entire family if there is no such instruction.
+Impose also all requirements from groups $\ell<k$. There are at most
+$k$ of these, with total size at most $kw/Q_k^2$. Groups $\ell>k$
+allow every choice here. By \eqref{norm} the remaining norm is at
+least $w/(2Q_k)$ for large $k$. Ignore an initial segment of groups
+if necessary. The strategies prescribe restrictions only at relevant
+winning histories. Each move uses finitely many such instructions
+and only earlier choices. On every resulting path each of the games
+stays winning for \Avoid{} by induction along its finite play. The
+additional loss is at most $1+\log Q_k=o(B_k)$. All sufficiently late
+hits are excluded, which proves Theorem~\ref{table}.
+\hfill$\square$
+\section{The forcing and its finite readings}\label{sec:forcing}
+
+We work with the usual forcing conventions, with stronger conditions
+smaller. We give the reading and preservation arguments since the
+uniformity of the bounds matters in this application.
+
+\subsection{One tree}
+At each stage use the following partial order $\PP$ computed in
+the model at that stage. Its conditions are nonempty trees of finite
+sequences of options, closed under initial segments, without terminal
+nodes, such that
+\begin{equation}\label{fullrate}
+ \liminf_{k\to\infty}\ \min_{s\in T,\ \cnt s=k}
+ \frac{\log\wt(\Succ_T(s))}{B_k}\ge1 .
+\end{equation}
+Here $\Succ_T(s)$ is the family of options extending $s$ by one
+entry in $T$. The order is inclusion. The full tree is the maximum,
+and restricting to the nodes comparable with a node of $T$ gives a
+condition. These restrictions to stems of arbitrary finite length
+give the generic branch.
+
+Fix $\eta_n=1/(8(n+1))$. Write $U\le_n T$ if $U\subseteq T$,
+the trees agree through height $n$, and for all surviving nodes
+$s$ at levels $k\ge n$ we have
+\begin{equation}\label{pure}
+ \log\wt(\Succ_U(s))\ \ge\
+ \min\bigl\{\log\wt(\Succ_T(s))-1,\ (1-\eta_n)B_k\bigr\}.
+\end{equation}
+We use this as a one-step requirement. Losses in repeated steps
+will be summed explicitly.
+
+\begin{lemma}\label{one}
+If $T$ forces a name to take values in a fixed ground set, there is
+$U\le_n T$ on which the value is read by a finite table on a finite
+prefix of the generic branch.
+\end{lemma}
+\begin{proof}
+For each node $s$ of level at least $n$, let $h(s)$ be two raised
+to the right side of \eqref{pure}. Initially mark $s$ if a deciding
+subtree with stem extending $s$ satisfies the required bounds at
+$s$ and all its surviving descendants. Then mark any node of level
+at least $n$ whose already marked successors have norm at least
+$h(s)$. Take the least closure under this rule. Finite branching
+means that all marks occur at finite ranks.
+
+If a node of level $n$ is unmarked, restrict above it to unmarked
+successors. At each remaining node their norm exceeds half the old
+norm by \eqref{norm}, since the marked ones have norm less than
+$h(s)$. This gives a condition. Any deciding extension has log norms
+at least $(1-\eta_n)B_k$ at every sufficiently large level $k$,
+by \eqref{fullrate}. Restricting that extension at such a level
+would give an initial mark on the unmarked tree, a contradiction.
+
+From each level-$n$ node keep the successors witnessing its mark,
+descending in rank until reaching an initial mark. This gives
+finitely many terminal choices. Paste the witnessing deciding trees
+there. The result satisfies \eqref{pure} and is a condition because
+there are only finitely many pasted trees. Their decisions give the
+table, extended to a common finite height.
+\end{proof}
+
+\subsection{Finite protected sets in the iteration}
+Let $P_\delta$ be the countable support iteration of $\PP$ of length
+$\delta$. See Goldstern \cite{Gold} for background on iterations. At each coordinate we use a fixed set of normalized tree names. Each
+is given by a subset of the product of the preceding forcing and the
+countable set of possible finite nodes. An omitted coordinate denotes
+the full tree. Write $G_\xi$ for the generic filter on the initial
+segment of length $\xi$ and $S^i$ for the branch added at coordinate
+$i$. For finite $F\subseteq\delta$, write $r\le_{F,n}p$ when $r\le p$
+and
+\[
+  r\rst i\ \Vdash\ r(i)\le_n p(i) \qquad(i\in F).
+\]
+
+\begin{lemma}\label{iteration}
+Given $p\in P_\delta$ and a name forced by $p$ to belong to a fixed
+ground set, there is $r\le_{F,n}p$ reading the name by a finite
+ground table on finite prefixes of the branches $S^i$ for $i\in F$.
+\end{lemma}
+\begin{proof}
+Induct on $\cnt F$ for all lengths at once. For $F=\varnothing$
+decide the name. Otherwise take $i=\max F$ and $j=i+1$. Let
+$\mathcal D$ be the set of conditions below $p$ deciding the name,
+and attach each decision to its condition. The restrictions to $j$
+of members of $\mathcal D$ are dense below $p\rst j$. Indeed one
+can strengthen that prefix arbitrarily, keep the old tail names
+and then decide. In $P_j$ select a name for a ground $q\in\mathcal D$
+with $q\rst j\in G_j$, below $p\rst j$.
+
+In $V[G_i]$ use Lemma~\ref{one} at coordinate $i$ to read $q$ itself.
+This gives a name for a pure strengthening at $i$ and a name for a
+finite table of ground conditions indexed by finite prefixes of
+$S^i$. The table belongs to a fixed ground set, since finite lists of
+ground objects are ground objects. By induction read that table below
+$i$ using $F\mathbin{\backslash}\{i\}$, and retain the pure tree
+name at $i$. The resulting prefix of length $j$ is pure at the
+protected coordinates and reads $q$ from a fixed finite subset
+of $\mathcal D$.
+
+For the tail choose, according to this table, the subsequent names
+of the selected $q$. The support needed is countable since the
+range of the table is finite. To verify the mixture, induct along
+the tail. Below any strengthening of the prefix constructed so far,
+first decide $q$ by strengthening through $j$. Refine that initial
+segment further to a common refinement with $q\rst j$. This is
+possible because its membership in $G_j$ is forced. Retaining
+subsequent names of the strengthening now gives a refinement of
+the corresponding prefix of $q$, by the coordinatewise iteration
+order. Such common refinements are dense. They ensure validity of
+the next chosen tree name and its inclusion in the old tree. At
+limits take the prescribed countable support. The same density
+argument at the end forces the recorded decision of $q$. There
+are no protected coordinates in this tail.
+\end{proof}
+
+\subsection{Fusion and tables}\label{sec:fusion}
+Start from an arbitrary $p\in P_\delta$, a name for a binary sequence,
+and, if needed, a specified coordinate $\theta<\delta$. We construct
+a stronger condition described by countably many ground tables.
+At round $n=0,1,\ldots$ add at most one coordinate to the protected
+set. Add $\theta$ first if specified. Ensure by dovetailing that every
+coordinate of every support used is eventually protected. For
+example, enumerate each new support when it appears and serve the
+resulting countably many requests in order of increasing sum of
+round and enumeration index. Keep a coordinate protected after its
+first appearance in this list of protected sets.
+
+\paragraph{Activation.}
+When adding $i$ at round $n$, the current condition up to $i$
+forces that the tree at $i$ has log norms at least $3B_k/4$ at all
+levels $k\ge b$ for some integer $b$. Read such a $b$ by
+Lemma~\ref{iteration} on the initial segment, protecting the
+previously protected coordinates there at parameter $n$. Use the
+maximum of the finite range and $n$ as a ground bound $L_i$.
+Restrict the tree at $i$ to a single stem of length $L_i$, using
+a name for that choice. This change is allowed since $i$ was
+previously unprotected. It does not change successor families at
+surviving nodes of levels $k\ge L_i$. No later tree names need be
+altered in this step.
+
+\paragraph{Reading.}
+Use Lemma~\ref{iteration} on the full iteration for the first $n+1$
+bits of the named sequence, with the current protected set $F_n$.
+For each $i\in F_n$ use the same lemma on the segment below $i$ to
+read its tree through height $n+1$ from earlier protected branches.
+Make those tree readings in \emph{decreasing} coordinate order.
+In this way later operations of the round preserve the names just
+read. All these applications have parameter $n$, and a strengthening
+on an initial segment can leave the subsequent names unchanged.
+
+\paragraph{The limit.}
+Use the union of all supports and all protected coordinates, retaining
+even a recorded coordinate with the full tree. Intersect the decreasing trees
+coordinate by coordinate, as names evaluated below the prefixes
+already constructed. At an activated coordinate every fixed height
+stabilizes. At level $k$ after activation there are at most
+$\sum_{n\le k}(n+3)$ possible one-bit losses in \eqref{pure}, since
+later rounds fix the successors there. At each surviving node the
+log norm is at least the minimum of the starting log norm and all
+applicable caps $(1-\eta_n)B_k$, minus this quadratic bound. In
+particular, uniformly over active coordinates and all sufficiently
+large $k\ge L_i$ it is at least $B_k/2$.
+
+For the full rate at a fixed coordinate, start the accounting at
+any later round $r$ when its tree is already a condition. The
+liminf in \eqref{fullrate} for the intersection is at least
+$1-\eta_r$ by the same estimate, as $k^2=o(B_k)$. Let $r$ tend to
+infinity. Each level has successors since it stabilizes in a tree
+without terminal nodes. This proves by induction on the coordinates
+that the intersection is a condition extending every stage. All the
+assertions used for an earlier stage hold below the current prefix
+because it strengthens that stage's prefix.
+
+Every finite height of every coordinate tree in this limit can be
+read by a finite table. For height $h$ use a reading in a round
+$n\ge h$ after activation, so later rounds fix that height. Replace
+the names by canonical evaluations of these tables, with a default
+full tree on malformed inputs. The replacement is equivalent by
+induction on the support, since each prefix forces the recorded
+readings. A move $(i,k)$ now depends on its own first $k$ choices
+and finitely many choices at earlier coordinates. Also $L_i\ge n$
+if activation occurred in round $n$, so at most $k+1$ coordinates
+are active at level $k$.
+
+\paragraph{Legal histories.}
+Every legal assignment on a finite dependency-closed set can be
+forced. In increasing order of the finitely many coordinates,
+restrict each current tree to the prescribed finite stem. The
+earlier entries needed to read the tree through that height are
+already forced. Induction gives the assertion and also shows that
+the tables are coherent on all legal histories. Indeed any first
+failure of a finite-height assertion would already be witnessed by
+forcing its preceding dependencies. This applies to nonempty options,
+determinism before activation, \eqref{rate}, agreement of finite
+readings of the binary sequence and any forced exclusion
+\eqref{avoidword}. We use the full rate \eqref{fullrate} only in
+the relevant generic extensions.
+
+\begin{lemma}[Thinning]\label{thin}
+For a condition in this table form, a thinning in the sense of
+Section~\ref{sec:table} with uniform loss $o(B_k)$ gives a stronger
+condition. One may also leave a prefix of length $\theta$ fixed and
+choose such tail tables in the extension by that prefix, keeping
+the original countable support.
+\end{lemma}
+\begin{proof}
+For the second assertion use names over the prefix for the new
+tables, freezing the earlier branches at their actual values. For
+the first assertion take the prefix empty. Include old dependencies
+when enlarging a table. At coordinate $i$ the earlier choices are
+already available in $V[G_i]$. Evaluate the new tables for this
+coordinate along all its surviving finite stems. This gives a
+nonempty tree without terminal nodes, contained in the old one.
+By induction the prefix strengthens the old prefix, so the old
+tree has the full rate in this model. The uniform loss preserves
+that rate. At limits all names are on the same countable support.
+This gives the required condition by the iteration order.
+\end{proof}
+
+\subsection{Cardinals and size of the continuum}\label{sec:cc}
+Take $\delta=\omega_2$ in a ground model satisfying $\CH$. The
+same fusion, with one ordinal name from a sequence read per round
+in place of a binary prefix, bounds any name for a countable
+sequence of ordinals below $\omega_1^V$ by a ground countable set. This
+proves preservation of $\omega_1$ at every length.
+
+The iteration has the $\aleph_2$ chain condition. Use the dense
+table conditions from Section~\ref{sec:fusion}. Among $\aleph_2$
+countable supports take a $\Delta$-system of size $\aleph_2$ with
+a countable root. Here is the relevant argument under $\CH$. Index
+the supports $A_\xi$ by $\xi<\omega_2$. On ordinals of cofinality
+$\omega_1$ the suprema of $A_\xi\cap\xi$ are regressive. By pressing
+down, these intersections lie in a fixed bounded segment on a
+stationary set. There are at most $\aleph_1$ countable subsets of
+that segment. Keep $\aleph_2$ identical intersections and choose
+successive indices above all previously chosen supports. The
+root is then an initial part of each support. There are at most
+$\aleph_1$ systems of finite tables on this root. Two conditions
+agreeing on it are compatible by combining their disjoint remaining
+names, each of which keeps its original dependencies. This proves
+the chain condition and hence preservation of all larger cardinals.
+
+Every real in an extension by a prefix of length $\xi$ is given by
+one of the ground readings on a countable subset of $\xi$. Indeed
+such readings are dense for each name, and we can make each reading
+total by using a default value on failure. For $\xi<\omega_2$ there
+are at most $\aleph_1$ such codes since
+$(\aleph_1)^{\aleph_0}=\aleph_1$ in the ground model. At $\omega_2$
+there are at most $\aleph_2$, since countable supports are bounded.
+The generic branch at each new coordinate is a new real after coding.
+Every condition can separate it from any given old branch by
+restricting at a sufficiently high splitting level. Thus the final
+continuum is $\aleph_2$.
+
+\section{Persistence through the tail}\label{sec:tail}
+
+\begin{proposition}\label{tail}
+Fix $\theta<\delta$. In $V[G_\theta]$ let $Y$ be a bounded set
+of parameters of dimension $>2t$, and let $B$ be given by a code
+of exponent $t\in(0,1)$ on the line. In $V[G_\delta]$ we have
+\begin{equation}\label{trap}
+ \bigl\{x\in\R:\ \forall (u,v)\in Y,\ ux+v\in B\bigr\}
+ \ \subseteq\ \bigcup_{z\in\Z}(z+Z(S^\theta)).
+\end{equation}
+Here $Y$ consists of the old points, whereas $B$ is reinterpreted
+from its code. The dimension assumption is made only at stage
+$\theta$.
+\end{proposition}
+
+\begin{proof}
+Suppose an iteration condition forces a counterexample, using
+$P_\theta$-names for the data, with its prefix forcing the
+hypotheses. Fix the integer part $z$ of the input by strengthening.
+Replace $(u,v)$ by $(u,v+zu)$, a bi-Lipschitz change of the parameter
+set, so the input is now the fractional part $x\in[0,1)$. Choose
+a name for its binary expansion. Outside $Z(S^\theta)$ there is a
+cutoff beyond which \eqref{avoidword} holds. Strengthen to fix it.
+
+In the original ground model put this condition and the reading
+of $x$ in table form by Section~\ref{sec:fusion}, including $\theta$
+as the first coordinate \emph{activated}. In the extension by the
+resulting prefix of length $\theta$, freeze the branches at
+coordinates less than $\theta$ to their generic values. The remaining
+support, ordered as before, has least member $\theta$. All finite
+assertions required in Section~\ref{sec:table} hold on every legal
+path of these tail tables. In fact a violating finite assignment,
+together with its finitely many frozen dependencies, would give a
+violating legal finite assignment for the original ground tables.
+The uniform bounds are unchanged. Only the finite exclusion of words
+is used here, so no assertion about genericity of an arbitrary path
+is needed.
+
+Apply Theorem~\ref{table} inside this prefix extension, using the
+dimension there. It gives a parameter in the transformed $Y$ and
+new tables excluding every sufficiently late test \eqref{hit}. This
+exclusion persists for new paths. Any violation would restrict to a
+finite legal assignment on the dependency closure of the test,
+already present and extendible to a path in the prefix model. The same
+finite witness argument applies to the uniform loss bounds. By the
+forcing maximum principle choose $P_\theta$-names for these objects.
+Lemma~\ref{thin} lifts the thinning to the original iteration on the
+same ground support. Its generic path therefore witnesses a failure
+of membership in $B$ for that parameter. Undoing the integer shift
+contradicts the forced counterexample.
+\end{proof}
+
+\section{Reflecting a large set of parameters}\label{sec:reflect}
+We prove a statement about unions of images that also applies to
+sets with no algebraic structure.
+
+\begin{theorem}\label{union}
+In the extension by $P_{\omega_2}$ of Section~\ref{sec:cc}, for
+all $X\subseteq\R$ of positive Hausdorff dimension and all nonempty
+$P\subseteq\R^2$,
+\begin{equation}\label{images}
+  \HH\{ux+v : x\in X,\ (u,v)\in P\}\ \ge\ \tfrac12\HH P .
+\end{equation}
+\end{theorem}
+
+Suppose some condition forces a counterexample and denote the set
+on the left by $E$. Strengthen to fix rational $t,d$ with
+$\HH E<t<d/2<\tfrac12\HH P$, and a bounded square in which
+$Y^*$, the part of $P$ in that square, has dimension greater than $d$.
+Take a code of exponent $t$ for a limsup $B$ covering $E$, using
+Lemma~\ref{code}.
+
+In the final model choose a function $f$ on real codes which to
+every code of exponent $d$ in the plane assigns a point of $Y^*$
+outside its limsup. Such a point exists by the dimension of $Y^*$.
+Use total conventions for invalid codes and choose names for all
+these objects, with defaults off the condition in question.
+
+\begin{lemma}\label{reflect}
+We may take $\theta<\omega_2$ of cofinality $\omega_1$ such that
+the code for $B$ belongs to $V[G_\theta]$ and the restriction
+of $f$ to real codes of $V[G_\theta]$ belongs to $V[G_\theta]$.
+\end{lemma}
+\begin{proof}
+Work in the ground model. For each $\xi<\omega_2$ list the at most
+$\aleph_1$ total reading names on countable subsets of $\xi$ from
+Section~\ref{sec:cc}. For each listed name take a name for the
+value of $f$ on it. Each such value can be coded by a real. For
+each digit take a maximal antichain deciding it. By the chain
+condition the union of supports for all these antichains, for the
+whole list at $\xi$, has size at most $\aleph_1$ and hence is
+bounded in $\omega_2$. The deciding conditions with bounded support
+are conditions of the corresponding initial segment, whose forcing
+is a complete suborder. Record a strict upper bound $g(\xi)$
+for these supports, also bounding a name for the code of $B$.
+
+Take a closure point $\theta$ of $g$ of cofinality $\omega_1$
+above the support of the strengthened counterexample condition,
+so $g(\xi)<\theta$ for all $\xi<\theta$. Every real in the prefix
+model is given by a reading on a countable support bounded below
+$\theta$, hence occurs in some earlier list. Evaluating all the
+corresponding pairs of names there gives the graph of the required
+restriction. Equal inputs have equal outputs, since the antichains
+give the actual values in the final model. This constructs the
+restriction as a set in the prefix model.
+\end{proof}
+
+Let $Y$ be the range of this restriction on valid codes.
+In $V[G_\theta]$ its dimension is at least $d$. Otherwise
+Lemma~\ref{code} there gives a code of exponent $d$ covering $Y$,
+yet the chosen value of $f$ for that code misses it. Code validity for the fixed rational exponent and membership
+of a specified old point in a specified limsup code are absolute,
+as they involve only the lists and quantification over integers.
+In the final model $Y\subseteq Y^*\subseteq P$. No preservation
+of its dimension to that model is asserted.
+
+For every $x\in X$ and $(u,v)\in Y$ we have $ux+v\in E\subseteq B$.
+Since $d>2t$, Proposition~\ref{tail} puts $X$ in a countable union
+of sets of dimension zero. This contradicts $\HH X>0$ and proves
+Theorem~\ref{union}.\hfill$\square$
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The cardinal assertions were proved in Section~\ref{sec:cc}.
+If $R$ had dimension $a\in(0,1)$, take $X=R$ and $P=R^2$ in
+\eqref{images}. All the outputs belong to $R$. By
+Lemma~\ref{growth} this gives
+\[
+  a\ \ge\ \tfrac12\HH(R^2)\ \ge\ \tfrac12\min(3a,1+a)>a .
+\]
+\end{proof}
+
+\subsection{An expansion consequence}
+For arbitrary $A\subseteq\R$ of dimension $a\in(0,1)$ the same
+extension satisfies
+\[
+  \HH(AA+AA+A)\ \ge\ \min(5a/4,(1+a)/2)>a ,
+\]
+where $AA$ is the set of pairwise products. To see this, first
+$\HH(A^2)\ge 2a$ even without measurability. Here is a direct
+argument. For $0<s<a$ take any sufficiently fine cover of $A^2$ by
+half-open dyadic squares $I_i\times J_i$. For each $x\in A$,
+$\sum_{i:x\in I_i}|J_i|^s\ge1$ by the infinite $s$-measure of $A$.
+Give each horizontal cell $I$ weight $c_I=\sum_{i:I_i=I}|J_i|^s$.
+Choose $r$ uniformly from $(0,1)$, selecting cells where the
+cumulative weight from the largest scale down first reaches $r$
+along a chain of nested cells. The selected cells cover $A$ for
+each $r$ and each cell has selection probability at most its
+weight. The expected cost is thus at most $\sum_i |I_i|^{2s}$ and
+at least one at fine mesh. Dyadic covers suffice as in
+Lemma~\ref{code}. Let $s$ increase to $a$.
+
+Set $F=A\times(AA+A)$. For line parameters in $A^2$, the part of
+the corresponding line over $A$ lies in $F$. Ren--Wang now gives
+$\HH F\ge\min(5a/2,1+a)$ by the preceding product bound.
+Apply Theorem~\ref{union} with $P=F$ and $X=A$ to get the expansion
+claim. This uses the union over $x\in A$ throughout.
+\section{The positive direction under CH}\label{positive}
+For completeness we give a short coding proof of the positive
+theorem of Mauldin \cite{M}, who credits an approach of Roy Davies.
+For other constructions see Wang \cite{W2} and Yu \cite{Yu}.
+The result of this section is used only for the positive direction.
+
+Fix $0<s<1$, put $\lambda=1/s$ and let
+\[
+ E=\{x\in\R:\operatorname{dist}(x,2^{-n}\Z)<2^{-\lambda n}
+                     \text{ for infinitely many }n\}.
+\]
+On each bounded interval the cost at exponent $t>s$ is controlled
+by a tail of a constant times $\sum_n 2^{(1-\lambda t)n}$, so
+$\HH E\le s$. We show how to adjoin one generator $x$ to a
+countable field $F$, ensuring
+\begin{equation}\label{encode}
+ F(x)\subseteq F\cup E
+\end{equation}
+and prescribing the binary digits of $x$ in a fixed set of positions
+of lower density $s$.
+
+For this $s$, fix the same integers $n_j$ for all countable fields and
+all data sequences. Choose them for $j\ge1$ growing so fast that
+$n_{j+1}/n_j\to\infty$ and, with
+$L_j=n_j-j$, $M_j=\ceil{\lambda n_j}+j$ and $M_0=0$,
+we have $L_j>M_{j-1}+3$. The data positions at step $j$ are
+$M_{j-1}+4,\ldots,L_j$. Their cumulative density has liminf $s$.
+In fact the ratio at $M_j$ tends to $s$, it increases on the data
+part, decreases on the final part, and the three initial positions
+have negligible effect.
+
+List the real numbers algebraic over $F$ as $a_j$. Schedule every
+nonconstant rational function in $F(X)$ infinitely often. In the
+first three places of step $j$ set the bits $0,1$, then a bit
+different from the corresponding bit of $a_j$ if $a_j\in[0,1)$,
+using the expansion ending in zeros at a dyadic point. Fill the
+data positions with the desired bits. This specifies a dyadic
+interval $P$ of length $2^{-L_j}$. For the scheduled function $f$,
+choose the remaining bits to select a closed dyadic subinterval
+of $P$ of length $2^{-M_j}$ throughout which $f$ is defined and
+lies within $2^{-\lambda n_j}$ of a single member of $2^{-n_j}\Z$.
+Use any such interval if possible, otherwise set those bits to zero.
+
+The resulting $x$ is non-dyadic and transcendental over $F$ by
+the first three positions of each step. For each fixed scheduled
+$f$, both $f$ and $f'$ are defined at $x$ and $f'(x)\ne0$.
+On a neighborhood of $x$ the absolute derivative is bounded above
+and away from zero. At every sufficiently late occurrence of $f$,
+the middle half of $P$ therefore maps onto an interval of length
+greater than $2^{-n_j}$. A dyadic child of depth $M_j$ containing
+a preimage of a grid point works by the upper derivative bound
+and the $j$ extra bits. Hence $f(x)\in E$, proving \eqref{encode}.
+
+Under $\CH$ enumerate all binary sequences in order type $\omega_1$.
+Start at $\Q$, adjoin a generator encoding each sequence in turn,
+and take unions at limits. Every preceding field is countable.
+The final field lies in $\Q\cup E$. Extracting only the data bits
+from its generators maps them onto $[0,1]$. If $D(n)$ counts the
+data bits through place $n$, each dyadic cell of level $n$ on the
+generators maps into an interval of length $2^{-D(n)}$. There is
+no endpoint ambiguity since the generators are non-dyadic. For
+each $0<t<s$ and large $n$, $D(n)\ge tn$. A cover with arbitrarily
+small total $t$-cost would thus cover $[0,1]$ at arbitrarily small
+total length, by dyadic subdivision as in Lemma~\ref{code}. The
+dimension is at least $s$ and hence exactly $s$.
+
+\section*{Authorship and verification}
+Javi Lopez directed this project. OpenAI Codex (GPT-6) developed
+the argument, wrote the manuscript and verification code, and
+carried out internal checks. Anthropic Claude contributed to the
+positive construction and the investigation of earlier results.
+The iteration, reflection, dimension estimates and their assembly
+are mathematical arguments in this article. The Lean~4 file checks
+finite combinatorial lemmas, including option norms, the two
+game alternatives at a fixed history, the counting of exceptional
+cells given the incidence bound, and the repeated-bucket count given
+the batches. Its scope excludes the full independence theorem.
+In particular, the relative consistency statement is logically
+different from a proof in the ambient theory of either universal
+existence statement in \cite{FC}.
+
+The repository contains this article, its \LaTeX{} source, the
+finite lemmas and reproducible checks.\\[2pt]
+\href{\repo}{\texttt{github.com/Javilop/erdos-1154-hausdorff-dimension}}
+
+\begin{thebibliography}{99}
+\bibitem{E}
+T.~F. Bloom, \href{https://www.erdosproblems.com/1154}{\emph{Erd\H os Problem 1154}},
+including the original question and references, accessed 22 December 2026.
+\bibitem{FC}
+Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1154.lean}{\emph{Formal Conjectures, Erd\H os 1154}},
+parts (i) and (ii).
+\bibitem{EM}
+G.~A. Edgar and C.~Miller, \emph{Borel subrings of the reals},
+Proc. Amer. Math. Soc. \textbf{131} (2003), 1121--1129.
+\bibitem{Gold}
+M.~Goldstern, \href{https://dmg.tuwien.ac.at/goldstern/www/papers/tools.pdf}{\emph{Tools for your forcing construction}},
+in \emph{Set Theory of the Reals}, Israel Math. Conf. Proc. \textbf{6} (1993), 305--360.
+\bibitem{G}
+T.~Goto, \emph{The cardinal invariants of the $s$-dimensional Hausdorff null ideal are independent of $s$},
+\href{https://arxiv.org/abs/2611.29506}{arXiv:2611.29506}.
+\bibitem{Lin}
+Y.~Lin, \href{https://www.erdosproblems.com/forum/thread/1154/proof-claims}{Note on Erd\H os Problem 1154 under strong Turing determinacy},
+20 July 2026.
+\bibitem{M}
+R.~D. Mauldin, \href{https://doi.org/10.1017/S0305004116000207}{\emph{Subfields of $\R$ with arbitrary Hausdorff dimension}},
+Math. Proc. Cambridge Philos. Soc. \textbf{161} (2016), 157--165.
+\bibitem{RW}
+K.~Ren and H.~Wang, \emph{Furstenberg sets estimate in the plane},
+\href{https://arxiv.org/abs/2308.08819v3}{arXiv:2308.08819v3}, Theorem~1.1.
+\bibitem{Wal}
+E.~Walsberg, \href{https://mathoverflow.net/questions/397303}{\emph{The original Erd\H os--Volkmann ring problem}},
+MathOverflow, question 397303, 12 July 2021.
+\bibitem{W}
+Y.~Wang, \emph{A zero--one law for subrings of the reals closed under
+binary interleaving}, \href{https://arxiv.org/abs/2608.18955}{arXiv:2608.18955}.
+\bibitem{W2}
+Y.~Wang, \emph{Coanalytic subfields and bases of prescribed dimension},
+\href{https://arxiv.org/abs/2610.09707}{arXiv:2610.09707}.
+\bibitem{Yu}
+Y.~Yu, \emph{Erd\H os Problem 1154, chains of elementary subfields
+of prescribed Hausdorff dimension under $\operatorname{cov}(\mathcal M)=\mathfrak c$}, \href{https://aixiv.online/abs/2612.00764}{aiXiv:2612.00764}.
+\end{thebibliography}
+\end{document}
