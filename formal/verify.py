@@ -19,6 +19,33 @@ reports = {
         "erdos_1154_i_neg_of_estimates erdos_1154_ii_neg_of_estimates "
         "small_of_trapping union_of_trapping conclusions_of_trapping"
     ),
+    "PureReading": (
+        "Reading.target_slack Reading.Condition.retain Reading.paste "
+        "Reading.leftover Reading.late_decision Reading.read_above "
+        "Reading.pure_reading Reading.mem_front Reading.finite_table"
+    ),
+    "Fusion": (
+        "Reading.target_mono Reading.budget Reading.Condition.thin "
+        "Reading.Sequence.stable Reading.Sequence.all_live Reading.Sequence.accumulated "
+        "Reading.Sequence.transfer Reading.Sequence.fusion Reading.simultaneous"
+    ),
+    "Arena": (
+        "Arena.finite_closure Arena.extend Arena.run_exists "
+        "Arena.common_cost Arena.sum_cost Arena.common_bound "
+        "Arena.based_common Arena.simultaneous_avoidance"
+    ),
+    "Batch": (
+        "Arena.determine Arena.compress Arena.shared_continuation "
+        "Arena.grow_batches Arena.epoch_of_fresh Arena.slalom_epoch"
+    ),
+    "Epoch": (
+        "Arena.Light.decay Arena.Light.few Arena.sparse_of_light "
+        "Arena.marked_epoch"
+    ),
+    "Restart": (
+        "Arena.per_level Arena.cumulative Arena.stabilizes "
+        "Arena.cost_bound Arena.stable_visit"
+    ),
 }
 
 controls = {
@@ -35,6 +62,30 @@ controls = {
         ("slalom_dim_zero", "width n ≤ 2 ^ B n", "width n ≤ 2 ^ (B n * B n)"),
         ("ring_square_bound", "min (3*lineDim R)", "min (4*lineDim R)"),
         ("conclusions_of_trapping", "(ht : Trapping)", "(ht : True)"),
+    ],
+    "PureReading": [
+        ("target_slack", "2 * target B d k ≤", "4 * target B d k ≤"),
+        ("finite_table", "∃ t U x, Live V u t ∧ Sub U V t ∧ Condition B t U ∧ P t U x)", "∃ t U x, Live V u t ∧ Sub U V t ∧ Condition B t U ∧ (P t U x ∨ t = u))"),
+    ],
+    "Fusion": [
+        ("budget", "2 ^ l * target", "2 ^ (l+1) * target"),
+        ("simultaneous", "hD : ∀ i, DenseOpen B (D i)", "hD : ∀ i, 0 < i → DenseOpen B (D i)"),
+    ],
+    "Arena": [
+        ("sum_cost", "large : 2*k ≤ q", "large : k ≤ q"),
+        ("simultaneous_avoidance", "→ target j x) :", "→ target j x ∨ j = 0) :"),
+    ],
+    "Batch": [
+        ("determine", "same : ∀ i, low i → x i = y i", "same : ∀ i, ¬ low i → x i = y i"),
+        ("slalom_epoch", "widthA : ∀ x, 3 * J * H < width", "widthA : ∀ x, J * H < width"),
+    ],
+    "Epoch": [
+        ("Light.few", "budget : c ^ K * p.card < d ^ K", "budget : c ^ K * p.card ≤ d ^ K"),
+        ("marked_epoch", "marks : ∀ m, Light (pairs m) (two m) (c m) (d m) K S", "marks : ∀ m, Light (pairs m) (two m) (c m) (d m) (K - 1) S"),
+    ],
+    "Restart": [
+        ("cumulative", "∏ i ∈ range k, (1+C i) :=", "∏ i ∈ range k, C i :="),
+        ("stable_visit", "often : ∀ j n, ∃ t ≥ n, visit t = j", "often : ∀ j n, ∃ t ≤ n, visit t = j"),
     ],
 }
 
@@ -76,6 +127,8 @@ for module, names in reports.items():
     expected = []
     for name in names.split():
         deps = "propext" if name == "visits_shift" else "propext, Classical.choice, Quot.sound"
+        if name in {"Reading.target_slack", "Reading.target_mono", "Reading.budget", "Arena.grow_batches"}:
+            deps = "propext, Quot.sound"
         expected.append(f"'Erdos1154.{name}' depends on axioms: [{deps}]")
     actual = [line for line in ok.stdout.splitlines() if "depends on axioms" in line]
     if sorted(actual) != sorted(expected):

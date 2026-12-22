@@ -10,7 +10,9 @@ required = {"paper.pdf","paper.tex","README.md","LICENSE","LICENSE-DATA",
             "CITATION.cff", ".gitignore", "formal/README.md",
             "formal/ci/install-lean.sh", "formal/ci/check.sh", "formal/lakefile.toml",
             "formal/lean-toolchain", "formal/lake-manifest.json", "formal/verify.py",
-            "formal/FiniteCore.lean", "formal/Dimension.lean", "formal/TwoInputs.lean"}
+            "formal/FiniteCore.lean", "formal/Dimension.lean", "formal/TwoInputs.lean",
+            "formal/PureReading.lean", "formal/Fusion.lean", "formal/Arena.lean",
+            "formal/Batch.lean", "formal/Epoch.lean", "formal/Restart.lean"}
 seen = set()
 for line in (p / "SHA256SUMS").read_text().splitlines():
     digest, filename = line.split("  ", 1)

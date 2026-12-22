@@ -7,7 +7,7 @@ test -n "$LEAN_PATH"
 export LEAN_PATH
 mkdir -p logs
 python3 -B -u verify.py 2>&1 | tee logs/axioms-and-controls.txt
-for name in FiniteCore TwoInputs Dimension; do
+for name in FiniteCore TwoInputs Dimension PureReading Fusion Arena Batch Epoch Restart; do
   if [[ "$name" == "Dimension" && "${REPLAY_IMPORTS:-0}" == "0" ]]; then
     leanchecker -v "$name" 2>&1 | tee "logs/kernel-$name.txt"
     grep -Fxq "replaying $name" "logs/kernel-$name.txt"

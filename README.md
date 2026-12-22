@@ -26,9 +26,11 @@ If both models exist relative to the consistency of ZFC, the axioms alone cannot
 
 ### Scope of verification
 
-The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. The PDF is unchanged. This repository expands the Lean coverage to 38 axiom reports and eight tests with altered statements.
+The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. The PDF is unchanged. This repository expands the Lean coverage to 79 axiom reports and 20 tests with altered statements.
 
 * [FiniteCore](formal/FiniteCore.lean) covers option norms, game alternatives and finite counting.
+* [PureReading](formal/PureReading.lean) and [Fusion](formal/Fusion.lean) prove decision on a finite front, fusion and simultaneous reading on a single tree.
+* [Arena](formal/Arena.lean), [Batch](formal/Batch.lean), [Epoch](formal/Epoch.lean) and [Restart](formal/Restart.lean) check the table arguments for simultaneous avoidance, common continuations, the number of successes between restarts and stabilization at later visits. Each theorem specifies its input data.
 * [TwoInputs](formal/TwoInputs.lean) proves a quantitative bound for closed grid squares using separation and modular arithmetic.
 * [Dimension](formal/Dimension.lean) proves the zero-dimensional slalom bound in Mathlib and derives the dichotomy and both negative conclusions **conditional on** the planar estimate and the trapping property. The [Lean guide](formal/README.md) states the exact boundary.
 

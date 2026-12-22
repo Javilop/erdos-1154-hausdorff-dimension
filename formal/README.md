@@ -26,16 +26,37 @@ For any positive integer $M$ with $6r+\delta h<M\delta h$, every finite collecti
 
 Neither `Trapping` nor `PlanarEstimate` is proved or added as an axiom here. The proofs of the model construction, the positive direction under CH and independence lie outside these Lean files. The theorem names correspond to deductions in the manuscript. They are separate checks with explicit inputs.
 
+## Reading and fusion on one tree
+
+[PureReading.lean](PureReading.lean) defines the trees using lists of moves with the newest move first. Starting at a node, only descendants accessible through offered options matter. The width is the least cardinality of an unmet finite requirement. The condition on widths uses integer thresholds $2^{B_k-\lfloor B_k/d\rfloor}$ for every positive integer $d$, eventually in $k$. The alphabet can encode a different finite set of words at every height.
+
+* `pure_reading` proves that a pure strengthening meets a dense open predicate along every accessible continuation above a common height. The proof uses grafting and the obstruction from unmarked nodes.
+* `finite_table` assigns a value to each node in a finite front. The hypotheses say a value can be decided on a stronger tree and that a decision persists.
+
+[Fusion.lean](Fusion.lean) proves that a sequence of pure changes gives a lower bound with the required asymptotic width. The schedule records when each row stops changing. The required cost is sublinear in $B_k$. The result `simultaneous` gives a single tree reading a countable family of dense open predicates. These are one-coordinate theorems. They do not address forcing names or the induction along the iteration.
+
+## Tables and restarts
+
+[Arena.lean](Arena.lean) allows any well-founded order of moves. A decision at a move can depend on finitely many strictly earlier entries. `finite_closure` proves that the predecessors needed to evaluate finitely many moves fit in a finite closed set. `simultaneous_avoidance` combines given strategies and bounds the width cost at each history.
+
+[Batch.lean](Batch.lean) proves the batch construction in Section 4. In `slalom_epoch`, low choices can be interspersed with the other moves. A code with at most $H$ values distinguishes low-choice histories. For each of $J+1$ batches the proof shares a continuation across all recorded positions. Adding at most $3JH$ words at the distinguished move separates successive batches.
+
+[Epoch.lean](Epoch.lean) tracks a finite set of mesh pairs through ordered selections. `Light.decay` iterates the retention fraction over sublists whose last position is selected after all the others. `marked_epoch` combines this estimate with the batch construction. It bounds the number of selections before a restart by $J^3 H^2 (K-1)$, assuming the specified hit, marking, mesh and width conditions. Positions may carry repeated parameters.
+
+[Restart.lean](Restart.lean) represents the full schedule of successes. `cumulative` proves the product bound from per-epoch caps required only under the inductive budget. `cost_bound` deduces the remaining width from one-step loss bounds. `stable_visit` proves that any fixed finite set of moves has a finite dependency closure on which the tables are final at a sufficiently late visit, even though that closure is chosen after stabilization.
+
+The table arguments apply to explicit data satisfying their hypotheses. The geometric choice of scales, the derivation of the data from forcing names and the use of the resulting tables in the model remain in the written argument.
+
 ## Reproducing the checks
 
 Use Lean and Mathlib v4.36.0. From this directory run
 
 ```sh
-lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' FiniteCore.lean TwoInputs.lean Dimension.lean | sort -u)
+lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' *.lean | sort -u)
 lake build
 bash ci/check.sh
 ```
 
-[verify.py](verify.py) re-elaborates each source in a separate process. It checks all 38 reports against exact expected subsets of `propext`, `Classical.choice`, and `Quot.sound`. Eight controls change statements within the selected theorems and require an error there. They alter the full norm, relax the budget, remove separation, drop one target factor, relax a cost exponent, permit denser covers, strengthen the square bound, or drop the trapping hypothesis. A rejection checks that the proof does not simply accept the edit.
+[verify.py](verify.py) re-elaborates each source in a separate process. It checks all 79 reports against exact expected subsets of `propext`, `Classical.choice`, and `Quot.sound`. Twenty controls change statements within the selected theorems and require an error there. The changes include relaxing separation and width hypotheses, strengthening a covering estimate, permitting equality at a strict decay threshold, dropping the empty initial epoch in the restart budget and weakening the visit schedule. A rejection checks that the proof does not simply accept the edit.
 
 The local command replays all project declarations in the kernel. For the larger dimension module it starts from the imported Mathlib environment. Use `REPLAY_IMPORTS=1 bash ci/check.sh` to replay the imports from scratch too, as in the public workflow. This uses substantially more memory. The two smaller modules always use `leanchecker --fresh`.

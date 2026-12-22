@@ -1,6 +1,6 @@
 name = "FiniteCore"
 version = "1.0.0"
-defaultTargets = ["FiniteCore", "TwoInputs", "Dimension"]
+defaultTargets = ["FiniteCore", "TwoInputs", "Dimension", "PureReading", "Fusion", "Arena", "Batch", "Epoch", "Restart"]
 moreLeanArgs = ["-s65536", "-DwarningAsError=true"]
 
 [[require]]
@@ -16,3 +16,21 @@ name = "TwoInputs"
 
 [[lean_lib]]
 name = "Dimension"
+
+[[lean_lib]]
+name = "PureReading"
+
+[[lean_lib]]
+name = "Fusion"
+
+[[lean_lib]]
+name = "Arena"
+
+[[lean_lib]]
+name = "Batch"
+
+[[lean_lib]]
+name = "Epoch"
+
+[[lean_lib]]
+name = "Restart"
