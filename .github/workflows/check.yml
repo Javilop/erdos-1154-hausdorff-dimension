@@ -21,7 +21,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
       - run: bash checks/build.sh
   formal:
-    name: Lean components, 79 axiom reports and fresh replay
+    name: Lean components, 100 axiom reports and fresh replay
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:

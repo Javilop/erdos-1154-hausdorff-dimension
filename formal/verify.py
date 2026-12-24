@@ -34,6 +34,15 @@ reports = {
         "Arena.common_cost Arena.sum_cost Arena.common_bound "
         "Arena.based_common Arena.simultaneous_avoidance"
     ),
+    "Persistence": (
+        "Arena.reads_restrict Arena.prefix_supports Arena.choose_dependencies "
+        "Arena.close_support Arena.fill_at Arena.mem_badRows "
+        "Arena.row_bound Arena.row_iff_run Arena.trace_row "
+        "Arena.no_hit_iff_empty Arena.finite_certificate Arena.uniform_certificates "
+        "Arena.local_exclusion Arena.eventual_miss Arena.splice_eq "
+        "Arena.freeze_based Arena.freeze_run Arena.frozen_certificate "
+        "Arena.simultaneous_certificates Arena.missing_dependency Arena.pointwise_not_uniform"
+    ),
     "Batch": (
         "Arena.determine Arena.compress Arena.shared_continuation "
         "Arena.grow_batches Arena.epoch_of_fresh Arena.slalom_epoch"
@@ -74,6 +83,18 @@ controls = {
     "Arena": [
         ("sum_cost", "large : 2*k ≤ q", "large : k ≤ q"),
         ("simultaneous_avoidance", "→ target j x) :", "→ target j x ∨ j = 0) :"),
+    ],
+    "Persistence": [
+        ("row_iff_run", "closed : t.Closed P", "closed : ∀ i ∈ t.moves, ∀ j ∈ P i, j ∈ t.moves ∨ j ∉ t.moves"),
+        ("trace_row", "small : ∀ i x, A i x ⊆ alphabet i", "small : ∀ i x, alphabet i ⊆ A i x"),
+        ("no_hit_iff_empty", "sub : s ⊆ t.moves", "sub : t.moves ⊆ s"),
+        ("finite_certificate", "badRows A alphabet t hit = ∅", "badRows A alphabet t hit ≠ ∅"),
+        ("uniform_certificates", "∀ m ≥ m₀, ¬ test m x", "∀ m > m₀, ¬ test m x"),
+        ("local_exclusion", "legal : ∀ i ∈ t.moves, x i ∈ A i x", "legal : ∀ i ∈ s, x i ∈ A i x"),
+        ("eventual_miss", "m₀ ≤ bucket n", "m₀ ≤ bucket n + 1"),
+        ("frozen_certificate", "initial : ∀ i ∈ F, ∀ j, r j i → j ∈ F", "initial : ∀ i ∈ F, ∀ j, r j i → i ∈ F"),
+        ("simultaneous_certificates", "∀ m ≥ m₀, group m = j → ¬ test m x) :", "∀ m > m₀, group m = j → ¬ test m x) :"),
+        ("pointwise_not_uniform", "¬ (∃ m₀, ∀ x, ∀ m ≥ m₀, ¬ firstOne m x)", "(∃ m₀, ∀ x, ∀ m ≥ m₀, ¬ firstOne m x)"),
     ],
     "Batch": [
         ("determine", "same : ∀ i, low i → x i = y i", "same : ∀ i, ¬ low i → x i = y i"),

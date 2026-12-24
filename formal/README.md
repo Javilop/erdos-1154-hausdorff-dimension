@@ -47,6 +47,21 @@ Neither `Trapping` nor `PlanarEstimate` is proved or added as an axiom here. The
 
 The table arguments apply to explicit data satisfying their hypotheses. The geometric choice of scales, the derivation of the data from forcing names and the use of the resulting tables in the model remain in the written argument.
 
+## Finite certificates for late tests
+
+[Persistence.lean](Persistence.lean) imports [Arena](Arena.lean). All new declarations are in the same namespace, `Erdos1154.Arena`.
+
+* `prefix_supports` takes finite readings of individual digits and gives finite supports for arbitrary tests of prefixes of bucket-dependent lengths.
+* `finite_certificate` uses well-foundedness, finite earlier dependencies, nonempty offers inside a finite alphabet for each move, and a test depending only on a given finite support. It chooses dependency lists and a finite closed window containing that support. All runs avoid the test if and only if the set `badRows` of legal hitting rows is empty. The proof uses `finite_closure` and `extend`. The rows are a dependent product of the actual finite alphabets. `row_bound` bounds their filtered count by the product of the alphabet sizes.
+* A window retains an arbitrary move for padding if the test support is empty and moves exist. This avoids an inhabitance assumption on the common type of choices. `row_iff_run` checks that a bad row extends to a hitting run agreeing everywhere on that window. The filter defining `badRows` is classical. The result is a finite mathematical criterion, without a computability assumption on an arbitrary predicate.
+* `uniform_certificates` chooses one window per bucket and proves the equivalence for every common cutoff. `local_exclusion` only needs the observed assignment to be legal in that window. `eventual_miss` deduces a uniform cutoff for actual memberships given the implication to a finite test and the eventual inclusion of indices in certified buckets.
+* `frozen_certificate` checks a legal initial part of the order can be made deterministic, eliminating its values from the dependencies and the support of the test. `simultaneous_certificates` applies `simultaneous_avoidance` to given group strategies. It produces one thinning, the width bound, existence of a run, simultaneous exclusion and the late certificates.
+* `missing_dependency` exhibits a spurious hitting row when a needed predecessor is omitted. `pointwise_not_uniform` shows that a path-dependent cutoff need not be uniform even for binary paths and tests of finite prefixes.
+
+The total tables of `Arena` use defaults off legal histories. A finite list of earlier arguments can be closed under earlier dependencies before assigning defaults. A row is then locally checkable. At a malformed history one may use a fixed nonempty offer from the move alphabet, keep the full offer and impose no requirements. This choice never changes a legal run.
+
+The tests incorporate the selected parameter. The assignment of buckets to groups and the winning instructions are inputs at this interface. The arguments establishing these data from the geometry, constructing the forcing names, and transferring the finite rows between models are written in §§4–6 and the [supplement to the table lemma](../README.md#the-finite-conclusion-used-in-proposition-10). This file does not formalize genericity, iteration or independence.
+
 ## Reproducing the checks
 
 Use Lean and Mathlib v4.36.0. From this directory run
@@ -57,6 +72,6 @@ lake build
 bash ci/check.sh
 ```
 
-[verify.py](verify.py) re-elaborates each source in a separate process. It checks all 79 reports against exact expected subsets of `propext`, `Classical.choice`, and `Quot.sound`. Twenty controls change statements within the selected theorems and require an error there. The changes include relaxing separation and width hypotheses, strengthening a covering estimate, permitting equality at a strict decay threshold, dropping the empty initial epoch in the restart budget and weakening the visit schedule. A rejection checks that the proof does not simply accept the edit.
+[verify.py](verify.py) re-elaborates each source in a separate process. It checks all 100 reports against exact expected subsets of `propext`, `Classical.choice`, and `Quot.sound`. Thirty controls change statements within the selected theorems and require an error there. The changes include relaxing separation and width hypotheses, strengthening a covering estimate, permitting equality at a strict decay threshold, dropping the empty initial epoch in the restart budget, weakening the visit schedule, omitting a dependency and moving the cutoff by one bucket. A rejection checks that the proof does not simply accept the edit.
 
-The local command replays all project declarations in the kernel. For the larger dimension module it starts from the imported Mathlib environment. Use `REPLAY_IMPORTS=1 bash ci/check.sh` to replay the imports from scratch too, as in the public workflow. This uses substantially more memory. The two smaller modules always use `leanchecker --fresh`.
+The local command replays all project declarations in the kernel. For the larger dimension module it starts from the imported Mathlib environment. Use `REPLAY_IMPORTS=1 bash ci/check.sh` to replay the imports from scratch too, as in the public workflow. This uses substantially more memory. The other nine modules always use `leanchecker --fresh`.

@@ -46,19 +46,61 @@ If both models exist relative to the consistency of ZFC, the axioms alone cannot
 
 **Freezing (§4).** At a winning visit to group $\ell$, change tables only at levels above $\ell$. Keep both the values on the surviving histories **and the finite dependency lists** at levels at most $\ell$. A thinning at a higher level on an earlier coordinate can shorten the list of legal histories, but the table on its old domain is still available. A success at a lower group would end this epoch. Thus the finite dependencies used in comparing the selections in a batch can be fixed throughout the epoch.
 
-**Combining strategies (§4.6).** At level $k$ use the stabilized table for every group. Once the chosen parameter misses the final exception sets, every sufficiently late group starts with a winning strategy for Avoid. Group $k$ retains norm at least $w/Q_k$. The earlier participating groups impose at most $k$ requirements of cost at most $w/Q_k^2$ each. The later groups leave the move free and update their histories using the common choice. The remaining norm is at least $w/(2Q_k)$ for $k\le Q_k/2$. This gives one choice at each active move. The scale in the denominator is the move's level.
+**Combining strategies (§4.5).** At level $k$ use the stabilized table for every group. Once the chosen parameter misses the final exception sets, every sufficiently late group starts with a winning strategy for Avoid. Group $k$ retains norm at least $w/Q_k$. The earlier participating groups impose at most $k$ requirements of cost at most $w/Q_k^2$ each. The later groups leave the move free and update their histories using the common choice. The remaining norm is at least $w/(2Q_k)$ for $k\le Q_k/2$. This gives one choice at each active move. The scale in the denominator is the move's level.
 
 **Reading and fusion (§5).** The initial mark in Lemma 7 uses a deciding condition in the tree restricted to nodes comparable with $s$, containing $s$ and satisfying the successor bounds from $s$ onwards, including $s$ itself. A longer stem cannot bypass the bound there. In Lemma 8 the finitely many tail alternatives have countable union of supports. At a limit the assembled names on that support form a condition because each proper restriction is a condition. Under a strengthening, first decide the table entry at the cut and take a common extension there with the selected prefix. Keeping the rest of the strengthening now gives a common extension up to the limit by the coordinatewise order.
 
 Each use of Lemma 8 applies Lemma 7 once per protected coordinate. Activation below such a coordinate leaves its existing name intact. For a fixed protected coordinate one activation reading, one binary reading and at most $n$ tree readings above it in round $n$ cost at most $n+2$ one-step losses. Its own tree reading takes place below it. After round $k$ subsequent refinements agree through height $k+1$, fixing successors at height $k$. The paper's looser budget is $\sum_{n=0}^k(n+3)=(k+1)(k+6)/2$. Subtracting it from $3B_k/4$ still leaves at least $B_k/2$, since the caps in the recursion are at least $7B_k/8$. The order of the coordinates is what makes the tables on an initial root depend only on that root in the chain-condition argument.
 
+## The finite conclusion used in Proposition 10
+
+**Strengthened conclusion of Theorem 6.** Under the [hypotheses of the table lemma](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L244-L293), there are one parameter $y=(u,v)\in Y$, one thinning with uniform loss $o(B_k)$, and one integer $m_0$ such that **every legal path through the thinned tables fails the hit test (2) in every bucket $m\ge m_0$**. With $x_m$ read from the first $\lceil qm\rceil+3$ digits on that path, this means
+
+$$
+\operatorname{dist}(u x_m+v,O_n)>(C+1)2^{-m}
+\quad\text{for every }n\text{ in that bucket}.
+$$
+
+Distance to the empty set is infinite. This is the conclusion proved at the [end of §4](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L462-L495) and used in [§6](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L789-L800). The displayed statement of Theorem 6 gives its consequence for actual membership, since $|u(x-x_m)|\le C2^{-\lceil qm\rceil-3}$. The converse can fail even at a fixed input. With $ux+v=ux_m+v=0$ and $O_n=[2^{-n},2^{1-n}]$, membership always fails but the test passes at $n=m$ in every bucket.
+
+### Why one cutoff works
+
+For each group $\ell$ close its finitely many test readings and the distinguished move under the **stabilized** dependencies. At a sufficiently late visit, all these tables, their dependency lists and the group’s success list are final. There is no further success. Thus every parameter outside this group’s final exceptions wins for Avoid. The visit time can depend on $\ell$.
+
+At a bucket $m$ the final exceptions need at most $(1+C_\ell)^{K+1}2^{b'm}$ squares. Since $\log(1+C_\ell)=N_\ell^{o(1)}$ and $m\ge AN_\ell$, their limsup has dimension at most $b'$. Choose a single $y\in Y$ outside it. Each group is finite, so this same $y$ wins in every group from some $\ell_1$ onward. Increase $\ell_1$ for the width estimates if needed.
+
+Use those strategies together as in §4.5. At any move only the equal-level strategy and finitely many earlier groups can impose restrictions. Along every surviving path, induction through each finite game keeps it in a winning history for Avoid. The terminal payoff for Hit was the existence of **any** passing bucket in the group. Hence every bucket in every participating group fails on every such path. Taking $m_0=\lceil AN_{\ell_1}\rceil$ suffices. Pointwise eventual avoidance alone would be weaker. On binary paths, the test “the first one occurs at position $m$” passes at most once per path, yet passes on some path for every $m$.
+
+### Why the exclusion survives the tail
+
+**Set up the reading.** In Proposition 10 first decide the integer part $z$ of a purported counterexample. Apply the shear $(u,v)\mapsto(u,v+zu)$ to the parameter set and enlarge the bounding box if needed. This map and its inverse are Lipschitz. Work with the fractional input $x$ and one chosen binary reading. Since $x\notin Z(S^\theta)$, a strengthening fixes a cutoff for word exclusion (6). The closed dyadic cells cover even the two possible expansions of a dyadic point.
+
+**Freeze the prefix.** Perform the ground fusion of §5 with $\theta$ protected first. At level $k$ the total one-step loss budget is at most $(k+1)(k+6)/2=o(B_k)$. The activation bound $3B_k/4$ and the caps of at least $7B_k/8$ give the uniform half-rate. Starting the same count at any later round $r$ at a fixed coordinate gives liminf at least $1-\eta_r$, hence the full rate there. This latter assertion is needed in the coordinate’s generic extension. For the mixing step of Lemma 8, even at a limit, take any strengthening and decide the selected ground condition on the reading prefix. Refine that prefix to a common extension with the selected prefix, keeping the remaining names of the strengthening. The coordinatewise order gives a common refinement through the limit. Density of these refinements forces the decision.
+
+In $V[G_\theta]$ fix the actual branches strictly below $\theta$. The tail now starts at $\theta$ in coordinate order. Any finite violation of the half-rate, activation, reading coherence or (6) could be closed under the original dependencies, adding the finitely many required frozen values. The resulting finite assignment consists of ground choices. It is legal and can be forced by imposing successive stems in increasing coordinate order, as in [lines 681–693](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L681-L693). That would contradict the original reading. Thus the finite hypotheses hold on all legal tail paths.
+
+**Apply Theorem 6 in the prefix model.** This is where $\dim_H Y>2t$ is needed. The selected parameter and cutoff may depend on the prefix generic. They work for all remaining paths. For each bucket close the moves reading its digits under the dependencies of the **new thinning**, including the old dependencies. Call that finite set $T_m$. Each dependency tree is finitely branching and has no infinite branch because each step strictly decreases the move in a well-order. König’s lemma makes the closure finite.
+
+Take the product of the move alphabets on $T_m$. Keep rows legal at every move in $T_m$ and passing the test. A hitting path restricts to such a row. Conversely any such row extends by well-ordered recursion to a legal path with the same test result, since all the dependencies needed by its prescribed entries are already present. The strengthened conclusion says that this finite set of bad rows is empty for every $m\ge m_0$. No single finite set of moves must serve all buckets.
+
+**Return to the iteration.** A passing bucket on a new path would give a row made of finitely many old options. That row already belongs to the prefix model. Its legality and the test depend on fixed finite tables, the old parameter, a finite binary truncation and the old dyadic lists. The comparisons, including equality at the boundary, have the same truth value. This contradicts emptiness in the prefix model. The same argument applies separately to the loss inequality at each move. For large $k$ a common upper bound is
+
+$$
+2\log_2 Q_k\prod_{\ell_0\le j<k}(1+C_j)+1+\log_2 Q_k=o(B_k).
+$$
+
+The product bounds the number of earlier successes including those before restarts. The last two terms pay for simultaneous avoidance. This bound is fixed in the prefix model before any new path is considered.
+
+Choose prefix names for the thinning, parameter and cutoff. By Lemma 9 the thinning gives a stronger condition on the original countable support, since subtracting the uniform $o(B_k)$ loss preserves the full rate at each coordinate. Every sufficiently large $n$ lies in a certified bucket. Thus the generic path misses the limsup code for this parameter. Undoing the shear contradicts the purported counterexample. This argument uses the old points of $Y$ and the evaluation of the old code on final reals. It requires no preservation of the dimension of $Y$ through the tail.
+
 ### Scope of verification
 
-The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. The PDF is unchanged. This repository expands the Lean coverage to 79 axiom reports and 20 tests with altered statements.
+The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. The PDF is unchanged. This repository expands the Lean coverage to 100 axiom reports and 30 tests with altered statements.
 
 * [FiniteCore](formal/FiniteCore.lean) covers option norms, game alternatives and finite counting.
 * [PureReading](formal/PureReading.lean) and [Fusion](formal/Fusion.lean) prove decision on a finite front, fusion and simultaneous reading on a single tree.
 * [Arena](formal/Arena.lean), [Batch](formal/Batch.lean), [Epoch](formal/Epoch.lean) and [Restart](formal/Restart.lean) check the table arguments for simultaneous avoidance, common continuations, the number of successes between restarts and stabilization at later visits. Each theorem specifies its input data.
+* [Persistence](formal/Persistence.lean) checks finite certificates for late tests, freezing a legal prefix and the uniform cutoff. It also proves two counterexamples to weaker formulations.
 * [TwoInputs](formal/TwoInputs.lean) proves a quantitative bound for closed grid squares using separation and modular arithmetic.
 * [Dimension](formal/Dimension.lean) proves the zero-dimensional slalom bound in Mathlib and derives the dichotomy and both negative conclusions **conditional on** the planar estimate and the trapping property. The [Lean guide](formal/README.md) states the exact boundary.
 
@@ -71,6 +113,6 @@ python3 -B checks/files.py
 bash checks/build.sh
 ```
 
-Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the proof, manuscript, code and internal checks. Anthropic Claude contributed to the positive construction and the review of earlier results.
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the proof, manuscript, code and internal checks. Anthropic Claude contributed to the positive construction and the review of earlier results. Claude also identified the need to state the uniform exclusion of late tests explicitly in the application of Theorem 6.
 
 [Code under MIT](LICENSE) · [Paper and exposition under CC BY 4.0](LICENSE-DATA) · [Citation](CITATION.cff)
