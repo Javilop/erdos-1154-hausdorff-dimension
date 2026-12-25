@@ -3,6 +3,8 @@
 **Javi Lopez · 22 December 2026**  
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Lean guide](formal/README.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
 
+**For referees:** the [verification guide for the forcing part](VERIFICATION-GUIDE-7x6p7y.md) checks §§4–6 line by line and states the finite form of Theorem 6 used in Proposition 10.
+
 [Erdős #1154](https://www.erdosproblems.com/1154) asks which Hausdorff dimensions a subring or subfield of the real numbers can have. Can one obtain every value between zero and one? Even the case of dimension one half distinguishes the two models in this paper.
 
 The manuscript gives a **proposed independence proof for both questions**, relative to the consistency of ZFC.
