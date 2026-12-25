@@ -10,7 +10,7 @@ This guide is for a referee checking §§4–6 of the manuscript, the part that 
 
 ## 0. Text, numbering and structure
 
-* **Text.** Version 1 of [`paper.tex`](paper.tex), at commit `c6edf16`, the commit EPAD reviewed. It is unchanged through `10270d1`. All line numbers below refer to version 1. Version 2 at the current head adds Theorem 6\* after Theorem 6 (proved in a new §4.6), Lemma C before Proposition 10, three wording fixes in §§4–5 and a "Changes in v2" note. All other statements, and all theorem and equation numbers, are unchanged. Links of the form [L528–556](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L528-L556) point to that commit.
+* **Text.** Version 1 of [`paper.tex`](paper.tex), at commit `c6edf16`, the commit EPAD reviewed. It is unchanged through `10270d1`. All line numbers below refer to version 1. Version 2 (commit `2ec1529`) adds Theorem 6\* after Theorem 6 (proved in a new §4.6), Lemma C before Proposition 10, three wording fixes in §§4–5 and a "Changes in v2" note. All other statements, and all theorem and equation numbers, are unchanged. Links of the form [L528–556](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L528-L556) point to that commit.
 * **Numbering (PDF).** Theorem 1 (main), Corollary 2, Lemma 3 (codes), Lemma 4 (growth via Ren–Wang), Lemma 5 (two-hit bound), Theorem 6 (table lemma), Lemma 7 (reading on one tree), Lemma 8 (reading in the iteration), Lemma 9 (thinning), Proposition 10 (persistence), Theorem 11 (union bound), Lemma 12 (reflection).
 * **Equations (PDF).** (1) exponents, (2) hit test, (3) $K$, (4) norm inequalities, (5) uniform rate, (6) word exclusion, (7) $\log H_\ell$, (8) $C_\ell,Q_\ell$, (9) restart product, (10) full rate, (11) pure strengthening, (12) trapping, (13) union bound. The EPAD review calls the codes lemma "Lemma 1". In the PDF it is Lemma 3.
 
@@ -492,7 +492,7 @@ The proof uses no measurability anywhere.
 | N2 | Prop. 10 | Decide $C$ and enlarge the box after the shear | One sentence (§7, steps 1–2) |
 | N3 | §4.3 | Sublists of length $\le K$ | $\le K-1$ suffices; harmless |
 
-Version 2 of the paper implements G1 (Theorem 6\*) and G4 (Lemma C). It also fixes three wordings: the union of requirements at a level-$\ell$ move (L421–425), the strict cost and the advance choice of $\ell_0$ (L413–416), and $\omega$-sequences of ordinals (L719–720). G2, G3 and G5 are adequate as printed and are expanded only here.
+Version 2 of the paper implements G1 (Theorem 6\*) and G4 (Lemma C). It also fixes three wordings: the union of requirements at a level-$\ell$ move (L421–425), the strict cost and the advance choice of $\ell_0$ (L413–416), and $\omega$-sequences of ordinals (L719–720). G2, G3 and G5 are adequate as printed and are expanded here. Version 2.1 adds a sentence for G5 and implements N1 and N2, together with citations and remarks from a red-team pass (see [REVIEW-NOTES.md](REVIEW-NOTES.md)).
 
 ---
 

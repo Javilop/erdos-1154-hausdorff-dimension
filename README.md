@@ -1,9 +1,11 @@
 # A model with no real subring of intermediate Hausdorff dimension
 
-**Javi Lopez · 22 December 2026 · v2, 25 December 2026**  
-[Paper v2 (PDF, CI artifact)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.pdf) · [Lean guide](formal/README.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
+**Javi Lopez · 22 December 2026 · v2.1, 25 December 2026**  
+[Paper v2.1 (PDF, CI artifact)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.pdf) · [Lean guide](formal/README.md) · [Review notes](REVIEW-NOTES.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
 
 **For referees:** the [verification guide for the forcing part](VERIFICATION-GUIDE-7x6p7y.md) checks §§4–6 line by line and states the finite form of Theorem 6 used in Proposition 10. Version 2 of the paper states it as Theorem 6\*.
+
+**Status requested: independent of ZFC.** erdosproblems.com currently lists #1154 as "not disprovable". Five independent AI review passes and an AI red-team pass (not human refereeing) found no CRITICAL, HIGH or MEDIUM defects; the attacks and rebuttals are in [REVIEW-NOTES.md](REVIEW-NOTES.md).
 
 **Version 2.** After three independent review passes, [paper.tex](paper.tex) adds the following:
 * Theorem 6\*, the finite form of the table lemma, with its proof in a new §4.6;
@@ -11,9 +13,11 @@
 * three wording fixes in §§4–5 (the union of requirements in an epoch, the strict cost and advance choice of $\ell_0$, and $\omega$-sequences of ordinals);
 * a pinned Formal Conjectures reference and the Palomar Lean proof of the statement under CH.
 
-A "Changes in v2" note at the end of the paper lists these changes. No other statement, proof or numbering changed.
+**Version 2.1.** After a further review pass and a red-team pass, v2.1 adds the Héra–Shmerkin–Yavicoli and Orponen–Shmerkin citations showing that the Ren–Wang theorem applies to arbitrary sets, a remark that both constructions preserve inaccessible cardinals (with the consequence for the Lean statements), a paragraph on cardinal characteristics of the model, a written-out $\aleph_2$-chain-condition amalgamation and small corrections of wording. No theorem, lemma or equation number changed.
 
-**Where the PDF is.** The authoritative PDF of v2 is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
+A "Changes in v2 and v2.1" note at the end of the paper lists these changes.
+
+**Where the PDF is.** The authoritative PDF of the current version is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
 * The job compiles `paper.tex` with `checks/build.sh`, which fails on any LaTeX warning or unresolved reference, and prints the PDF's SHA-256 in its log.
 * Downloading an artifact needs a GitHub login. Artifacts expire after the repository's retention period, but `bash checks/build.sh` rebuilds the PDF at any time into `build/paper.pdf`.
 * So that no committed PDF can ever disagree with the source, the repository no longer tracks `paper.pdf`. It has been removed from `SHA256SUMS` and from the files required by `checks/files.py`.
@@ -42,7 +46,7 @@ If both models exist relative to the consistency of ZFC, the axioms alone cannot
 
 ## How the finite games control the forcing tail
 
-[Manuscript source (v2), §§2–7](paper.tex)
+[Manuscript source (v2.1), §§2–7](paper.tex)
 
 **Target (§6, Proposition 10).** Fix $\theta<\delta$ in the countable-support iteration. In $V[G_\theta]$ take bounded $Y\subset\mathbb R^2$ with $\dim_H Y>2t$ and a line code of exponent $0<t<1$. In $V[G_\delta]$, every real $x$ with $ux+v\in B$ for all $(u,v)\in Y$ lies in an integer translate of the zero-dimensional slalom set $Z(S^\theta)$. Keep the old points of $Y$ and evaluate the limsup code for $B$ on all final reals. Only the prefix model needs the dimension bound.
 
@@ -102,7 +106,7 @@ Take the product of the move alphabets on $T_m$. Keep rows legal at every move i
 **Return to the iteration.** A passing bucket on a new path would give a row made of finitely many old options. That row already belongs to the prefix model. Its legality and the test depend on fixed finite tables, the old parameter, a finite binary truncation and the old dyadic lists. The comparisons, including equality at the boundary, have the same truth value. This contradicts emptiness in the prefix model. The same argument applies separately to the loss inequality at each move. For large $k$ a common upper bound is
 
 $$
-2\log_2 Q_k\prod_{\ell_0\le j<k}(1+C_j)+1+\log_2 Q_k=o(B_k).
+(2\log_2 Q_k)\cdot\prod_{\ell_0\le j<k}(1+C_j)+1+\log_2 Q_k=o(B_k).
 $$
 
 The product bounds the number of earlier successes including those before restarts. The last two terms pay for simultaneous avoidance. This bound is fixed in the prefix model before any new path is considered.
@@ -111,7 +115,7 @@ Choose prefix names for the thinning, parameter and cutoff. By Lemma 9 the thinn
 
 ### Scope of verification
 
-The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. This repository expands the Lean coverage to 100 axiom reports and 30 tests with altered statements. CI run [51807554755](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/runs/51807554755) on `10270d1` passed all of them, and v2 leaves `formal/` unchanged.
+The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. This repository expands the Lean coverage to 100 axiom reports and 30 tests with altered statements. CI run [51807554755](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/runs/51807554755) on `10270d1` passed all of them, and v2 and v2.1 leave `formal/` unchanged.
 
 * [FiniteCore](formal/FiniteCore.lean) covers option norms, game alternatives and finite counting.
 * [PureReading](formal/PureReading.lean) and [Fusion](formal/Fusion.lean) prove decision on a finite front, fusion and simultaneous reading on a single tree.
@@ -129,6 +133,6 @@ python3 -B checks/files.py
 bash checks/build.sh
 ```
 
-Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the proof, manuscript, code and internal checks. Anthropic Claude contributed to the positive construction and the review of earlier results. Claude also identified the need to state the uniform exclusion of late tests explicitly in the application of Theorem 6, and prepared v2 of the article from three review passes.
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the proof, manuscript, code and internal checks. Anthropic Claude contributed to the positive construction and the review of earlier results. Claude also identified the need to state the uniform exclusion of late tests explicitly in the application of Theorem 6, and prepared v2 of the article from three review passes and v2.1 from two further passes.
 
 [Code under MIT](LICENSE) · [Paper and exposition under CC BY 4.0](LICENSE-DATA) · [Citation](CITATION.cff)

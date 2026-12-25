@@ -55,7 +55,7 @@ intermediate Hausdorff dimension\par}
 {\large Javi Lopez\par}
 \vspace{3pt}
 {\small With OpenAI Codex \quad $\cdot$ \quad 22 December 2026,
-revised 25 December 2026 (v2)\par}
+revised 25 December 2026 (v2.1)\par}
 \end{center}
 \begin{abstract}
 We give a relative consistency proof that every subring of the reals has
@@ -102,11 +102,37 @@ Theorem~\ref{main} gives their simultaneous failure, already at $a=1/2$.
 The endpoints are realized by $\Q$ and $\R$ in either model.
 \end{proof}
 
+\emph{Remark.} Both constructions preserve inaccessible cardinals.
+Every inaccessible cardinal of $V$ is inaccessible in $L$. Under $\CH$
+the table conditions of Section~\ref{sec:fusion} form a dense subset of
+$P_{\omega_2}$ of size $\aleph_2^{\aleph_0}=\aleph_2$, since each is
+determined by a countable support and countably many finite tables. A
+forcing with a dense subset of size less than an inaccessible cardinal
+$\kappa$ keeps $\kappa$ inaccessible, and every inaccessible cardinal
+exceeds $\aleph_2$. Hence, for each $n<\omega$, (i) and (ii) are
+independent of $\ZF$ together with the existence of $n$ inaccessible
+cardinals, if that theory is consistent. By compactness the same holds
+for the theory with all these axioms. Carneiro \cite{Car} interprets
+Lean's type theory with choice in that theory. Assuming, as usual, that
+this interpretation gives the Mathlib notions in the statements of
+\cite{FC} their classical meaning, neither statement nor its negation is
+provable in Lean with Mathlib unless that theory is inconsistent. The
+interpretation in \cite{Car} was given for Lean~3, and we do not check
+here that it covers every feature of Lean~4.
+
 Edgar and Miller \cite{EM} proved a stronger dichotomy for analytic
 subrings, in which the positive-dimensional ring is all of $\R$.
 We make no such identification in Theorem~\ref{main}. Lin \cite{Lin}
 has observed a different route to a dichotomy under strong Turing
 determinacy in $\mathsf{ZF}$. Our extension satisfies full choice.
+The forcing of Section~\ref{sec:forcing} is a tree forcing with norms,
+in the spirit of Ros{\l}anowski and Shelah \cite{RS}. Each coordinate
+places all earlier reals in a set of dimension zero, and the iteration
+adds no unbounded reals (Section~\ref{sec:cc}). Nie \cite{Nie} recently
+proved, with random and Cohen reals, that the existence of a planar set
+of dimension one all of whose orthogonal projections have dimension
+zero, as constructed by Davies under $\CH$, is independent of $\ZF$.
+That work does not address subrings.
 The dimension
 growth argument below is related to the uses of the Ren--Wang theorem
 by Wang \cite{W} and Goto \cite{G}. We apply it to the full Cartesian
@@ -170,7 +196,14 @@ has dimension $D$ by countable stability. Theorem~1.1 of Ren and Wang
 \[
  D\ge\min\{a+D,(3a+D)/2,a+1\}.
 \]
-The theorem uses arbitrary sets and line families. One may take
+The theorem uses arbitrary sets and line families: the definition of an
+$(s,t)$-Furstenberg set in \cite{RW} has no measurability hypothesis,
+and Ren and Wang deduce their Theorem~1.1 from their discretized
+Theorem~4.1 via \cite[\S3.1]{OS} or \cite[Lemma~3.3]{HSY}. The proof of
+\cite[Lemma~3.3]{HSY} uses only countable subadditivity of Hausdorff
+content and a single-scale Frostman lemma for sets of positive content,
+and \cite[\S1]{HSY} remarks after its Theorem~1.1 that no measurability
+is required. One may take
 exponents approaching $a$ and $D$ from below. Since $a+D>D$, the
 claimed bound follows.
 \end{proof}
@@ -312,7 +345,7 @@ properties.
 thinned tables, the new family is nonempty and its log norm is
 smaller than that of the old family by at most
 \[
- \lambda(k)=2\log Q_k\prod_{\ell_0\le j<k}(1+C_j)+1+\log Q_k=o(B_k),
+ \lambda(k)=(2\log Q_k)\cdot\prod_{\ell_0\le j<k}(1+C_j)+1+\log Q_k=o(B_k),
 \]
 and not smaller at all if $k<\ell_0$. Here $Q_k$, $C_j$ and $\ell_0$
 are as in Section~\ref{sec:game}.
@@ -352,7 +385,7 @@ covers every sufficiently large precision. Require
 $\ell_0\ge\max(k_0,L_{i_*})$, the estimates in \eqref{rate}
 at every level from $\ell_0$ onward, and the estimates for large
 $\ell$ in Section~\ref{sec:counts} at every $\ell\ge\ell_0$, including
-$2\log Q_\ell\prod_{\ell_0\le j<\ell}(1+C_j)<B_\ell/6$.
+$(2\log Q_\ell)\cdot\prod_{\ell_0\le j<\ell}(1+C_j)<B_\ell/6$.
 
 \subsection{How many choices must be kept?}\label{sec:counts}
 Let $H_\ell$ be the product of the full numbers of options at all
@@ -371,7 +404,7 @@ Set
 For large $\ell$ we have $C_\ell/Q_\ell<1/4$, and
 $3J_\ell H_\ell<2^{B_\ell/3}/4$. We will also use
 \begin{equation}\label{loss}
- 2\log Q_k\prod_{\ell_0\le j<k}(1+C_j)=o(B_k).
+ (2\log Q_k)\cdot\prod_{\ell_0\le j<k}(1+C_j)=o(B_k).
 \end{equation}
 Indeed, for large $j$, $\log(1+C_j)\le N_j^{1/4}$, whose sum
 through $k-1$ is $o(N_{k-1})$. The product is at most
@@ -617,9 +650,10 @@ prefix of the generic branch.
 \end{lemma}
 \begin{proof}
 For each node $s$ of level at least $n$, let $h(s)$ be two raised
-to the right side of \eqref{pure}. Initially mark $s$ if a deciding
-subtree with stem extending $s$ satisfies the required bounds at
-$s$ and all its surviving descendants. Then mark any node of level
+to the right side of \eqref{pure}. Initially mark $s$ if some deciding
+condition $U\subseteq T$ with stem $s$ satisfies
+$\wt(\Succ_U(r))\ge h(r)$ at $r=s$ and at every node $r$ of $U$ above
+$s$. Then mark any node of level
 at least $n$ whose already marked successors have norm at least
 $h(s)$. Take the least closure under this rule. Finite branching
 means that all marks occur at finite ranks.
@@ -629,8 +663,10 @@ successors. At each remaining node their norm exceeds half the old
 norm by \eqref{norm}, since the marked ones have norm less than
 $h(s)$. This gives a condition. Any deciding extension has log norms
 at least $(1-\eta_n)B_k$ at every sufficiently large level $k$,
-by \eqref{fullrate}. Restricting that extension at such a level
-would give an initial mark on the unmarked tree, a contradiction.
+by \eqref{fullrate}. Restricting that extension to the nodes
+comparable with one of its nodes $s$ at such a level gives a deciding
+condition with stem $s$ that witnesses an initial mark at $s$. Since
+$s$ lies in the unmarked tree, this is a contradiction.
 
 From each level-$n$ node keep the successors witnessing its mark,
 descending in rank until reaching an initial mark. This gives
@@ -689,7 +725,11 @@ subsequent names of the strengthening now gives a refinement of
 the corresponding prefix of $q$, by the coordinatewise iteration
 order. Such common refinements are dense. They ensure validity of
 the next chosen tree name and its inclusion in the old tree. At
-limits take the prescribed countable support. The same density
+limits take the prescribed countable support. The assembled names
+form a condition since each proper initial restriction is one, and
+the comparisons at limit coordinates use only the coordinatewise
+definition of the countable support order; compare \cite{Gold}. The
+same density
 argument at the end forces the recorded decision of $q$. There
 are no protected coordinates in this tail.
 \end{proof}
@@ -805,8 +845,10 @@ in place of a binary prefix, bounds any name for an
 $\omega$-sequence of ordinals by a ground countable set. This
 proves preservation of $\omega_1$ at every length.
 
-The iteration has the $\aleph_2$ chain condition. Use the dense
-table conditions from Section~\ref{sec:fusion}. Among $\aleph_2$
+The iteration has the $\aleph_2$ chain condition. Given $\aleph_2$
+conditions, first strengthen each to the dense table form of
+Section~\ref{sec:fusion}. It suffices to find two compatible
+strengthenings. Among their $\aleph_2$
 countable supports take a $\Delta$-system of size $\aleph_2$ with
 a countable root. Here is the relevant argument under $\CH$. Index
 the supports $A_\xi$ by $\xi<\omega_2$. On ordinals of cofinality
@@ -816,10 +858,18 @@ stationary set. There are at most $\aleph_1$ countable subsets of
 that segment. Keep $\aleph_2$ identical intersections and choose
 successive indices above all previously chosen supports. The
 root is then an initial part of each support. There are at most
-$\aleph_1$ systems of finite tables on this root. Two conditions
-agreeing on it are compatible by combining their disjoint remaining
-names, each of which keeps its original dependencies. This proves
-the chain condition and hence preservation of all larger cardinals.
+$\aleph_1$ systems of finite tables on this root, and the tables at a
+coordinate of the root depend only on coordinates of the root. Take
+chosen indices $\xi<\xi'$ whose conditions $p_\xi$ and $p_{\xi'}$ have
+the same root tables. Then $A_\xi\subseteq\xi'$, and $A_{\xi'}\cap\xi'$
+is the root. Let $r$ agree with $p_\xi$ below $\xi'$ and with
+$p_{\xi'}$ from $\xi'$ on, each name keeping its original
+dependencies. Below $\xi'$ the condition $p_{\xi'}$ consists of the
+root tables, which $p_\xi$ shares, so
+$r\rst\xi'=p_\xi\le p_{\xi'}\rst\xi'$. By the iteration order
+$r\le p_{\xi'}$, and $r\le p_\xi$ since $A_\xi\subseteq\xi'$. This
+proves the chain condition and hence preservation of all larger
+cardinals.
 
 Every real in an extension by a prefix of length $\xi$ is given by
 one of the ground readings on a countable subset of $\xi$. Indeed
@@ -832,6 +882,30 @@ The generic branch at each new coordinate is a new real after coding.
 Every condition can separate it from any given old branch by
 restricting at a sufficiently high splitting level. Thus the final
 continuum is $\aleph_2$.
+
+\paragraph{Some values in the model.} The fusion of
+Section~\ref{sec:fusion}, reading $f\rst(n+1)$ in round $n$, gives for
+each name of a function $f\in\omega^\omega$ a stronger condition under
+which every value $f(n)$ is computed by a finite ground table from
+finite prefixes of finitely many branches. Each move has finitely many
+options, so the table has finite range and $f$ is bounded by a ground
+function. So the iteration is $\omega^\omega$-bounding and
+$\mathfrak d=\operatorname{cov}(\mathcal M)=\aleph_1$, consistently
+with the positive results under
+$\operatorname{cov}(\mathcal M)=\mathfrak c$ \cite{Yu}. For
+$\theta<\omega_2$ every $x\in[0,1]$ of $V[G_\theta]$ lies in
+$Z(S^\theta)$. Indeed, below any condition and for any $k_0$, restrict
+its tree $T$ at coordinate $\theta$ to the nodes comparable with
+$s^\frown S$, where $s\in T$ has length $k\ge k_0$ and $S$ is an
+option in $\Succ_T(s)$ containing $x\rst N_k$. Such $S$ exists for
+large $k$ since the norm there is at least $2$. By the counting above
+and the regularity
+of $\omega_2$, every set of at most $\aleph_1$ reals of the final model
+has all its members in some $V[G_\theta]$ with $\theta<\omega_2$. So it
+lies in $\bigcup_{z\in\Z}(z+Z(S^\theta))$ and has dimension zero. In
+particular $\operatorname{non}(\mathcal N)=\aleph_2$, every set of
+positive dimension has size $\aleph_2$, and a subfield of $\R$ in $V$
+given by \cite{M} has dimension zero in the final model.
 
 \section{Persistence through the tail}\label{sec:tail}
 
@@ -884,7 +958,10 @@ Suppose an iteration condition forces a counterexample, using
 $P_\theta$-names for the data, with its prefix forcing the
 hypotheses. Fix the integer part $z$ of the input by strengthening.
 Replace $(u,v)$ by $(u,v+zu)$, a bi-Lipschitz change of the parameter
-set, so the input is now the fractional part $x\in[0,1)$. Choose
+set, so the input is now the fractional part $x\in[0,1)$. Strengthen
+also to fix $C$ with $Y\subseteq[-C,C]^2$, and then replace $C$ by
+$C(1+\cnt z)$, so that the transformed parameter set again lies in
+$[-C,C]^2$, as Theorem~\ref{table} requires. Choose
 a name for its binary expansion. Outside $Z(S^\theta)$ there is a
 cutoff beyond which \eqref{avoidword} holds. Strengthen to fix it.
 
@@ -1065,7 +1142,8 @@ data positions with the desired bits. This specifies a dyadic
 interval $P$ of length $2^{-L_j}$. For the scheduled function $f$,
 choose the remaining bits to select a closed dyadic subinterval
 of $P$ of length $2^{-M_j}$ throughout which $f$ is defined and
-lies within $2^{-\lambda n_j}$ of a single member of $2^{-n_j}\Z$.
+lies at distance less than $2^{-\lambda n_j}$ from a single member
+of $2^{-n_j}\Z$.
 Use any such interval if possible, otherwise set those bits to zero.
 
 The resulting $x$ is non-dyadic and transcendental over $F$ by
@@ -1110,9 +1188,10 @@ The repository contains this article, its \LaTeX{} source, the
 finite lemmas and reproducible checks.\\[2pt]
 \href{\repo}{\texttt{github.com/Javilop/erdos-1154-hausdorff-dimension}}
 
-\section*{Changes in v2}
+\section*{Changes in v2 and v2.1}
 Version~1 is dated 22 December 2026 (repository commit
-\texttt{c6edf16}). Version~2 makes the following changes. They come
+\texttt{c6edf16}). Version~2 (commit \texttt{2ec1529}) makes the
+following changes, besides the date on the title page. They come
 from AI review passes by Anthropic Claude, and the main ones are
 written out in the verification guide in the repository.
 \begin{itemize}
@@ -1128,12 +1207,43 @@ requirements united at a move of level $\ell$ are taken at the
 restriction of the history to each success's game. Each thinning of
 level $\ell$ by a lower group costs less than $2\log Q_\ell$, and
 $\ell_0$ is fixed in advance, using the uniformity of \eqref{loss}.
-The fusion bounds names for arbitrary $\omega$-sequences of ordinals.
+\item Section~\ref{sec:cc} states that the fusion bounds names for
+arbitrary $\omega$-sequences of ordinals, a slightly stronger claim
+proved by the same fusion.
 \item The reference \cite{FC} is pinned to a commit, and the Lean
 proof \cite{Pal} of the statement under $\CH$ is cited in the proof of
 Corollary~\ref{ind}.
 \end{itemize}
-No other statement, proof or numbering is changed.
+Version~2 changes no other statement, proof or numbering.
+
+Version~2.1, also of 25 December 2026, makes the following additions
+and corrections. They come from a further AI review pass and an AI
+red-team pass by Anthropic Claude, whose attacks and rebuttals are
+listed in the repository. No theorem, lemma or equation number
+changes.
+\begin{itemize}
+\item The proof of Lemma~\ref{growth} explains why the Ren--Wang
+theorem applies to arbitrary sets, citing \cite{OS} and \cite{HSY}.
+\item A remark after Corollary~\ref{ind} records that both
+constructions preserve inaccessible cardinals, with the consequence for
+the statements of \cite{FC} in Lean. A paragraph in the first section
+relates the forcing to \cite{RS} and to \cite{Nie}.
+\item In $\lambda(k)$, in \eqref{loss} and in the choice of $\ell_0$,
+parentheses show that $2\log Q_k$ multiplies the product.
+\item In the proof of Lemma~\ref{one}, the initial mark uses a deciding
+condition with stem $s$.
+\item The proof of Lemma~\ref{iteration} states that the limit step uses
+only the coordinatewise order.
+\item Section~\ref{sec:cc} writes out the amalgamation in the
+$\aleph_2$ chain condition and adds a paragraph on some values in the
+model: the iteration is $\omega^\omega$-bounding,
+$\mathfrak d=\operatorname{cov}(\mathcal M)=\aleph_1$, and every set of
+$\aleph_1$ reals has dimension zero.
+\item The proof of Proposition~\ref{tail} fixes the bound $C$ of the
+parameter box and enlarges it after the shear.
+\item Section~\ref{positive} requires a strict approximation, matching
+the definition of $E$.
+\end{itemize}
 
 \begin{thebibliography}{99}
 \bibitem{E}
@@ -1143,6 +1253,9 @@ including the original question and references, accessed 22 December 2026.
 Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/2f040ce97763173acd1c9057de4584b724545bb9/FormalConjectures/ErdosProblems/1154.lean}{\emph{Formal Conjectures, Erd\H os 1154}},
 parts (i) and (ii), file at commit \texttt{2f040ce}, unchanged at
 \texttt{main} commit \texttt{e86fe5e} of 25 December 2026.
+\bibitem{Car}
+M.~Carneiro, \href{https://github.com/digama0/lean-type-theory/releases/tag/v1.0}{\emph{The type theory of Lean}},
+Master's thesis, Carnegie Mellon University, 2019.
 \bibitem{EM}
 G.~A. Edgar and C.~Miller, \emph{Borel subrings of the reals},
 Proc. Amer. Math. Soc. \textbf{131} (2003), 1121--1129.
@@ -1152,20 +1265,36 @@ in \emph{Set Theory of the Reals}, Israel Math. Conf. Proc. \textbf{6} (1993), 3
 \bibitem{G}
 T.~Goto, \emph{The cardinal invariants of the $s$-dimensional Hausdorff null ideal are independent of $s$},
 \href{https://arxiv.org/abs/2611.29506}{arXiv:2611.29506}.
+\bibitem{HSY}
+K.~H\'era, P.~Shmerkin and A.~Yavicoli, \emph{An improved bound for the
+dimension of $(\alpha,2\alpha)$-Furstenberg sets}, Rev. Mat. Iberoam.
+\textbf{38} (2022), 295--322,
+\href{https://arxiv.org/abs/2001.11304}{arXiv:2001.11304}.
 \bibitem{Lin}
 Y.~Lin, \href{https://www.erdosproblems.com/forum/thread/1154/proof-claims}{Note on Erd\H os Problem 1154 under strong Turing determinacy},
 20 July 2026.
 \bibitem{M}
 R.~D. Mauldin, \href{https://doi.org/10.1017/S0305004116000207}{\emph{Subfields of $\R$ with arbitrary Hausdorff dimension}},
 Math. Proc. Cambridge Philos. Soc. \textbf{161} (2016), 157--165.
+\bibitem{Nie}
+Z.~Nie, \href{https://github.com/GhoulRabbit/davies-projection-independence}{\emph{Independence of the Davies projection example at a fixed continuum}},
+preprint, version~1.0, 12 December 2026.
 \bibitem{Pal}
 S.~Niedzielski, \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005}{\emph{Anticomplete graphs, binomial bases, cosets, Hankel determinants, and primes}},
 Palomar Registry entry PALOMAR-2026-12-13-000005, version~1,
 13 December 2026, including a Lean~4 proof of
 \texttt{erdos\_1154.\allowbreak variants.\allowbreak continuumHypothesis\_field}.
+\bibitem{OS}
+T.~Orponen and P.~Shmerkin, \emph{Projections, Furstenberg sets, and the
+$ABC$ sum-product problem}, J. Amer. Math. Soc. \textbf{39} (2026),
+857--913, \href{https://arxiv.org/abs/2301.10199}{arXiv:2301.10199}.
 \bibitem{RW}
 K.~Ren and H.~Wang, \emph{Furstenberg sets estimate in the plane},
 \href{https://arxiv.org/abs/2308.08819v3}{arXiv:2308.08819v3}, Theorem~1.1.
+\bibitem{RS}
+A.~Ros{\l}anowski and S.~Shelah, \emph{Norms on possibilities I: forcing
+with trees and creatures}, Mem. Amer. Math. Soc. \textbf{141} (1999),
+no.~671.
 \bibitem{Wal}
 E.~Walsberg, \href{https://mathoverflow.net/questions/397303}{\emph{The original Erd\H os--Volkmann ring problem}},
 MathOverflow, question 397303, 12 July 2021.
