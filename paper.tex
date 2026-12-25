@@ -38,6 +38,11 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+% Version 2 additions, numbered without shifting the shared counter.
+\newtheorem{tablestar}{Theorem}
+\renewcommand{\thetablestar}{\arabic{theorem}*}
+\newtheorem{lemmaC}{Lemma}
+\renewcommand{\thelemmaC}{C}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \raggedbottom
@@ -49,7 +54,8 @@ intermediate Hausdorff dimension\par}
 \vspace{7pt}
 {\large Javi Lopez\par}
 \vspace{3pt}
-{\small With OpenAI Codex \quad $\cdot$ \quad 22 December 2026\par}
+{\small With OpenAI Codex \quad $\cdot$ \quad 22 December 2026,
+revised 25 December 2026 (v2)\par}
 \end{center}
 \begin{abstract}
 We give a relative consistency proof that every subring of the reals has
@@ -89,6 +95,9 @@ If $\ZF$ is consistent, each of the following is independent of $\ZF$.
 \begin{proof}
 G\"odel's constructible universe gives the relative consistency of
 $\CH$. Mauldin \cite{M} proves (ii) under $\CH$, hence also (i).
+A Lean~4 proof of this implication, the statement
+\texttt{erdos\_1154.\allowbreak variants.\allowbreak continuumHypothesis\_field}
+of \cite{FC} under $\aleph_1=\mathfrak c$, is registered in \cite{Pal}.
 Theorem~\ref{main} gives their simultaneous failure, already at $a=1/2$.
 The endpoints are realized by $\Q$ and $\R$ in either model.
 \end{proof}
@@ -292,6 +301,45 @@ at level $k$ such that every remaining path satisfies
 with a common cutoff.
 \end{theorem}
 
+The proof in Section~\ref{sec:game} gives the following finite form.
+
+\begin{tablestar}[Finite form]\label{tablestar}
+Under the hypotheses of Theorem~\ref{table} there are a single
+$y=(u,v)\in Y$, a thinning and an integer $m_0$ with the following
+properties.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item At every move of level $k$, on every legal history of the
+thinned tables, the new family is nonempty and its log norm is
+smaller than that of the old family by at most
+\[
+ \lambda(k)=2\log Q_k\prod_{\ell_0\le j<k}(1+C_j)+1+\log Q_k=o(B_k),
+\]
+and not smaller at all if $k<\ell_0$. Here $Q_k$, $C_j$ and $\ell_0$
+are as in Section~\ref{sec:game}.
+\item For every bucket $m\ge m_0$ and every legal path of the thinned
+tables, the test \eqref{hit} fails for $y$ in bucket $m$, that is,
+\[
+ \operatorname{dist}(ux_m+v,O_n)>(C+1)2^{-m}
+ \quad\text{for every $n$ in the bucket},
+\]
+with $x_m$ read on that path.
+\end{enumerate}
+\end{tablestar}
+
+Part~2 gives the conclusion of Theorem~\ref{table} with the common
+cutoff $m_0$, since an actual membership $ux+v\in O_n$ implies the
+test \eqref{hit} and the buckets from $m_0$ onward contain every
+$n\ge m_0$. The converse fails even at a fixed input. Part~2 is what
+the proof gives, and Proposition~\ref{tail} uses it through
+Lemma~\ref{certificate}. The printed form of Theorem~\ref{table} would
+also suffice there. For fixed $n$ the legal paths of the thinned tables
+form a compact space on which $x$ depends continuously, and $O_n$ is
+closed. So if no such path has $ux+v\in O_n$, there is $h$ such that on
+every such path the closed dyadic interval given by the first $h$
+digits of $x$ is mapped by $z\mapsto uz+v$ outside $O_n$. As in
+Lemma~\ref{certificate}, this is a statement about finitely many
+finite rows, and so it is absolute.
+
 \section{Proof of the table lemma}\label{sec:game}
 
 Choose $d$ with $2t<d<\HH Y$, and constants as in
@@ -301,10 +349,12 @@ $AN_\ell\le m<AN_{\ell+1}$. Its size $J_\ell$ is $O(N_\ell)$,
 since the bucket endpoints grow geometrically.
 Use all groups from a sufficiently large $\ell_0$ onward. This
 covers every sufficiently large precision. Require
-$\ell_0\ge\max(k_0,L_{i_*})$ and the estimates in \eqref{rate}
-at every level from $\ell_0$ onward.
+$\ell_0\ge\max(k_0,L_{i_*})$, the estimates in \eqref{rate}
+at every level from $\ell_0$ onward, and the estimates for large
+$\ell$ in Section~\ref{sec:counts} at every $\ell\ge\ell_0$, including
+$2\log Q_\ell\prod_{\ell_0\le j<\ell}(1+C_j)<B_\ell/6$.
 
-\subsection{How many choices must be kept?}
+\subsection{How many choices must be kept?}\label{sec:counts}
 Let $H_\ell$ be the product of the full numbers of options at all
 active moves of levels $k<\ell$. This counts even inconsistent
 selections. There are at most $k+1$ active coordinates at level $k$
@@ -411,16 +461,19 @@ those groups through any finite time is at most
 $\prod_{\ell_0\le j<\ell}(1+C_j)-1$. Indeed the number of epochs
 for the next index is at most one plus the preceding total. Only
 these lower groups can thin a move at level $\ell$, each time at
-cost at most $2\log Q_\ell$. By \eqref{loss} choose $\ell_0$ so
-large that the loss at level $\ell$ is less than $B_\ell/6$ in
-this estimate for every $\ell\ge\ell_0$. Thus every active norm
+cost less than $2\log Q_\ell$. Since \eqref{loss} holds uniformly
+in the starting index, $\ell_0$ was fixed in advance, at the start
+of this section, so large that the loss at level $\ell$ is less than
+$B_\ell/6$ in this estimate for every $\ell\ge\ell_0$. Thus every active norm
 at level $\ell$ is still at least $2^{B_\ell/3}$ by \eqref{rate}.
 For $\ell=\ell_0$ there is no preceding loss. No estimate on later
 levels is needed in this induction step.
 
 Suppose group $\ell$ reaches $C_\ell$ successes in one epoch. At any
-active move of level $\ell$ take the union of the recorded requirements
-for those successes at this history, using an empty requirement where
+active move of level $\ell$ and any history take the union of the
+requirements recorded for those successes. Each is taken at the
+restriction of the history to the moves of that success's game, where
+this restriction is won by \Hit{}. Use an empty requirement where
 a rule is not called for. The total size is at most $C_\ell w/Q_\ell<w/4$
 since the family here has not been thinned during the epoch.
 
@@ -494,6 +547,38 @@ stays winning for \Avoid{} by induction along its finite play. The
 additional loss is at most $1+\log Q_k=o(B_k)$. All sufficiently late
 hits are excluded, which proves Theorem~\ref{table}.
 \hfill$\square$
+
+\subsection{The finite form}\label{sec:finiteform}
+The same construction proves Theorem~\ref{tablestar}.
+
+\begin{proof}[Proof of Theorem~\ref{tablestar}]
+Take the parameter $y$, an index $\ell_1$ from which $y$ lies outside
+all final exceptions, and the combined thinning of the preceding
+subsection.
+
+Part~1. No level below $\ell_0$ is changed. At a level $k\ge\ell_0$
+each success at a group $\ell<k$ thins a move at most once along a
+history. By Section~\ref{sec:batches} there are at most
+$\prod_{\ell_0\le j<k}(1+C_j)-1$ such successes during the whole run,
+and each costs less than $2\log Q_k$. The combined \Avoid{} strategies
+keep norm at least $w/(2Q_k)$, a further loss of at most
+$1+\log Q_k$. This gives the bound $\lambda(k)$, which is $o(B_k)$ by
+\eqref{loss} and $\log Q_k=N_k^{1/4}=o(B_k)$. The new families are
+nonempty. A family kept at a success has norm greater than
+$\floor{w/Q_k^2}\ge0$, and a combined family has norm at least
+$w/(2Q_k)\ge1$, since every active norm at level $k$ is at least
+$2^{B_k/3}$.
+
+Part~2. Let $m_0$ be the first bucket of group $\ell_1$, so that every
+bucket $m\ge m_0$ belongs to a group $\ell\ge\ell_1$. Fix a legal path
+of the thinned tables. Its restriction to the finitely many moves of
+the stabilized game for $\ell$ and $y$ is a play of that game in which
+every selection is permitted by the winning strategy of \Avoid{}. By
+induction along the play every position is won by \Avoid{}, and so is
+the terminal one. Since the terminal win for \Hit{} is a hit in some
+bucket of group $\ell$, the test \eqref{hit} fails for $y$ in every
+bucket of that group, in particular in bucket $m$.
+\end{proof}
 \section{The forcing and its finite readings}\label{sec:forcing}
 
 We work with the usual forcing conventions, with stronger conditions
@@ -716,8 +801,8 @@ This gives the required condition by the iteration order.
 \subsection{Cardinals and size of the continuum}\label{sec:cc}
 Take $\delta=\omega_2$ in a ground model satisfying $\CH$. The
 same fusion, with one ordinal name from a sequence read per round
-in place of a binary prefix, bounds any name for a countable
-sequence of ordinals below $\omega_1^V$ by a ground countable set. This
+in place of a binary prefix, bounds any name for an
+$\omega$-sequence of ordinals by a ground countable set. This
 proves preservation of $\omega_1$ at every length.
 
 The iteration has the $\aleph_2$ chain condition. Use the dense
@@ -749,6 +834,37 @@ restricting at a sufficiently high splitting level. Thus the final
 continuum is $\aleph_2$.
 
 \section{Persistence through the tail}\label{sec:tail}
+
+Exclusion of late tests is transferred between models through finite
+certificates.
+
+\begin{lemmaC}[Finite certificates]\label{certificate}
+Take thinned tables and $y=(u,v)$ as in Theorem~\ref{tablestar}, and a
+bucket $m$. Let $T_m$ be the closure, under the dependencies of the
+thinned tables, old dependencies included, of the moves reading the
+first $\ceil{qm}+3$ digits of $x$.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item $T_m$ is finite.
+\item Call an assignment on $T_m$ that is legal at every move of $T_m$
+a row. Every legal path of the thinned tables fails \eqref{hit} for
+$y$ in bucket $m$ if and only if no row passes \eqref{hit} for $y$
+in bucket $m$.
+\end{enumerate}
+\end{lemmaC}
+\begin{proof}
+Finiteness is the finite closure of Section~\ref{sec:table}. A
+passing path restricts to a passing row. Conversely, a row extends to
+a legal path by well-ordered recursion as in Section~\ref{sec:table},
+since all families on legal histories are nonempty by part~1 of
+Theorem~\ref{tablestar}. The test depends only on digits read inside
+$T_m$.
+\end{proof}
+
+The statement that no row passes \eqref{hit} in bucket $m$ mentions
+only finitely many finite objects, namely options, finite tables, the
+dyadic truncation $x_m$ and the lists of cells for $O_n$, together
+with the real $y$. It is therefore absolute between transitive models
+containing the tables and~$y$.
 
 \begin{proposition}\label{tail}
 Fix $\theta<\delta$. In $V[G_\theta]$ let $Y$ be a bounded set
@@ -786,16 +902,21 @@ The uniform bounds are unchanged. Only the finite exclusion of words
 is used here, so no assertion about genericity of an arbitrary path
 is needed.
 
-Apply Theorem~\ref{table} inside this prefix extension, using the
-dimension there. It gives a parameter in the transformed $Y$ and
-new tables excluding every sufficiently late test \eqref{hit}. This
+Apply Theorem~\ref{tablestar} inside this prefix extension, using the
+dimension there. It gives a parameter in the transformed $Y$, new
+tables and a bucket $m_0$ such that every legal path of the new tables
+fails the test \eqref{hit} in every bucket $m\ge m_0$. This
 exclusion persists for new paths. Any violation would restrict to a
-finite legal assignment on the dependency closure of the test,
-already present and extendible to a path in the prefix model. The same
+passing row on the finite set $T_m$ of Lemma~\ref{certificate},
+already present and extendible to a path in the prefix model. By
+Lemma~\ref{certificate} and the absoluteness after it, there is no
+such row. The same
 finite witness argument applies to the uniform loss bounds. By the
 forcing maximum principle choose $P_\theta$-names for these objects.
 Lemma~\ref{thin} lifts the thinning to the original iteration on the
-same ground support. Its generic path therefore witnesses a failure
+same ground support. Its generic path therefore fails \eqref{hit} in
+every bucket $m\ge m_0$. Since an actual membership implies the test
+and these buckets contain every $n\ge m_0$, it witnesses a failure
 of membership in $B$ for that parameter. Undoing the integer shift
 contradicts the forced counterexample.
 \end{proof}
@@ -989,13 +1110,39 @@ The repository contains this article, its \LaTeX{} source, the
 finite lemmas and reproducible checks.\\[2pt]
 \href{\repo}{\texttt{github.com/Javilop/erdos-1154-hausdorff-dimension}}
 
+\section*{Changes in v2}
+Version~1 is dated 22 December 2026 (repository commit
+\texttt{c6edf16}). Version~2 makes the following changes. They come
+from AI review passes by Anthropic Claude, and the main ones are
+written out in the verification guide in the repository.
+\begin{itemize}
+\item Theorem~\ref{tablestar}, the finite form of Theorem~\ref{table}
+given by the proof in Section~\ref{sec:game}, is stated after
+Theorem~\ref{table} and proved in Section~\ref{sec:finiteform}, with
+a remark that the printed form would also suffice.
+\item Lemma~\ref{certificate} on finite certificates is added before
+Proposition~\ref{tail}. The proof of Proposition~\ref{tail} now cites
+Theorem~\ref{tablestar} and Lemma~\ref{certificate}.
+\item Wording in Sections~\ref{sec:game} and~\ref{sec:cc}. The
+requirements united at a move of level $\ell$ are taken at the
+restriction of the history to each success's game. Each thinning of
+level $\ell$ by a lower group costs less than $2\log Q_\ell$, and
+$\ell_0$ is fixed in advance, using the uniformity of \eqref{loss}.
+The fusion bounds names for arbitrary $\omega$-sequences of ordinals.
+\item The reference \cite{FC} is pinned to a commit, and the Lean
+proof \cite{Pal} of the statement under $\CH$ is cited in the proof of
+Corollary~\ref{ind}.
+\end{itemize}
+No other statement, proof or numbering is changed.
+
 \begin{thebibliography}{99}
 \bibitem{E}
 T.~F. Bloom, \href{https://www.erdosproblems.com/1154}{\emph{Erd\H os Problem 1154}},
 including the original question and references, accessed 22 December 2026.
 \bibitem{FC}
-Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1154.lean}{\emph{Formal Conjectures, Erd\H os 1154}},
-parts (i) and (ii).
+Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/2f040ce97763173acd1c9057de4584b724545bb9/FormalConjectures/ErdosProblems/1154.lean}{\emph{Formal Conjectures, Erd\H os 1154}},
+parts (i) and (ii), file at commit \texttt{2f040ce}, unchanged at
+\texttt{main} commit \texttt{e86fe5e} of 25 December 2026.
 \bibitem{EM}
 G.~A. Edgar and C.~Miller, \emph{Borel subrings of the reals},
 Proc. Amer. Math. Soc. \textbf{131} (2003), 1121--1129.
@@ -1011,6 +1158,11 @@ Y.~Lin, \href{https://www.erdosproblems.com/forum/thread/1154/proof-claims}{Note
 \bibitem{M}
 R.~D. Mauldin, \href{https://doi.org/10.1017/S0305004116000207}{\emph{Subfields of $\R$ with arbitrary Hausdorff dimension}},
 Math. Proc. Cambridge Philos. Soc. \textbf{161} (2016), 157--165.
+\bibitem{Pal}
+S.~Niedzielski, \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005}{\emph{Anticomplete graphs, binomial bases, cosets, Hankel determinants, and primes}},
+Palomar Registry entry PALOMAR-2026-12-13-000005, version~1,
+13 December 2026, including a Lean~4 proof of
+\texttt{erdos\_1154.\allowbreak variants.\allowbreak continuumHypothesis\_field}.
 \bibitem{RW}
 K.~Ren and H.~Wang, \emph{Furstenberg sets estimate in the plane},
 \href{https://arxiv.org/abs/2308.08819v3}{arXiv:2308.08819v3}, Theorem~1.1.

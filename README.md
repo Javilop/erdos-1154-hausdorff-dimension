@@ -1,9 +1,23 @@
 # A model with no real subring of intermediate Hausdorff dimension
 
-**Javi Lopez · 22 December 2026**  
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Lean guide](formal/README.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
+**Javi Lopez · 22 December 2026 · v2, 25 December 2026**  
+[Paper v2 (PDF, CI artifact)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.pdf) · [Lean guide](formal/README.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
 
-**For referees:** the [verification guide for the forcing part](VERIFICATION-GUIDE-7x6p7y.md) checks §§4–6 line by line and states the finite form of Theorem 6 used in Proposition 10.
+**For referees:** the [verification guide for the forcing part](VERIFICATION-GUIDE-7x6p7y.md) checks §§4–6 line by line and states the finite form of Theorem 6 used in Proposition 10. Version 2 of the paper states it as Theorem 6\*.
+
+**Version 2.** After three independent review passes, [paper.tex](paper.tex) adds the following:
+* Theorem 6\*, the finite form of the table lemma, with its proof in a new §4.6;
+* Lemma C on finite certificates, placed before Proposition 10, whose proof now cites Theorem 6\* and Lemma C;
+* three wording fixes in §§4–5 (the union of requirements in an epoch, the strict cost and advance choice of $\ell_0$, and $\omega$-sequences of ordinals);
+* a pinned Formal Conjectures reference and the Palomar Lean proof of the statement under CH.
+
+A "Changes in v2" note at the end of the paper lists these changes. No other statement, proof or numbering changed.
+
+**Where the PDF is.** The authoritative PDF of v2 is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
+* The job compiles `paper.tex` with `checks/build.sh`, which fails on any LaTeX warning or unresolved reference, and prints the PDF's SHA-256 in its log.
+* Downloading an artifact needs a GitHub login. Artifacts expire after the repository's retention period, but `bash checks/build.sh` rebuilds the PDF at any time into `build/paper.pdf`.
+* So that no committed PDF can ever disagree with the source, the repository no longer tracks `paper.pdf`. It has been removed from `SHA256SUMS` and from the files required by `checks/files.py`.
+* The v1 PDF that EPAD reviewed remains at [commit c6edf16](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.pdf).
 
 [Erdős #1154](https://www.erdosproblems.com/1154) asks which Hausdorff dimensions a subring or subfield of the real numbers can have. Can one obtain every value between zero and one? Even the case of dimension one half distinguishes the two models in this paper.
 
@@ -28,17 +42,17 @@ If both models exist relative to the consistency of ZFC, the axioms alone cannot
 
 ## How the finite games control the forcing tail
 
-[Manuscript, §§2–7](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/882e62efed2ee207c0b87df227a4af3c02543182/paper.pdf)
+[Manuscript source (v2), §§2–7](paper.tex)
 
 **Target (§6, Proposition 10).** Fix $\theta<\delta$ in the countable-support iteration. In $V[G_\theta]$ take bounded $Y\subset\mathbb R^2$ with $\dim_H Y>2t$ and a line code of exponent $0<t<1$. In $V[G_\delta]$, every real $x$ with $ux+v\in B$ for all $(u,v)\in Y$ lies in an integer translate of the zero-dimensional slalom set $Z(S^\theta)$. Keep the old points of $Y$ and evaluate the limsup code for $B$ on all final reals. Only the prefix model needs the dimension bound.
 
-**Game (§3, Theorem 6, proved in §§4.1–4.5).** Moves are ordered by coordinate first, then level. Dependencies are finite and strictly earlier. At most $k+1$ coordinates are active by level $k$. Require log norm at least $B_k/2$ eventually, uniformly on active histories (5), and exclusion of the input prefix from the first coordinate’s option eventually on every path (6), with one cutoff.
+**Game (§3, Theorem 6 and its finite form Theorem 6\*, proved in §§4.1–4.6).** Moves are ordered by coordinate first, then level. Dependencies are finite and strictly earlier. At most $k+1$ coordinates are active by level $k$. Require log norm at least $B_k/2$ eventually, uniformly on active histories (5), and exclusion of the input prefix from the first coordinate’s option eventually on every path (6), with one cutoff.
 
 * In group $\ell$, a HIT success records choices below level $\ell$ and word requirements at that level. Only higher levels are thinned. Restart higher groups while retaining all thinnings.
 * Lemma 5 and the marking rule (1)–(3) preclude $K$ successes in one epoch with the same separated pair and bucket. The $J_\ell+1$ batches use (6) to separate their inputs. Repetition of a bucket then bounds successes by fewer than $C_\ell$ in (8).
 * The restart product (9) costs $o(B_k)$. After stabilization, revisit each group once its finite dependency closure is final. The exceptional limsup has dimension at most $b'<\dim_H Y$. Choose **one** parameter outside it. Combining its late AVOID strategies retains norm at least $w/(2Q_k)$ and excludes all sufficiently late tests (2) on every surviving path.
 
-**Fusion and return (§§5.1–5.3, §6).** Fix a purported counterexample’s integer part $z$, shear parameters to $(u,v+zu)$ and decide the cutoff in (6). Lemmas 7 and 8 give finite readings with pure changes (11). Protect $\theta$ first. Fusion gives (5) uniformly and the full rate (10) separately at each coordinate. Every finite closed legal assignment is forceable. Freeze coordinates below $\theta$ in the prefix extension. Apply Theorem 6 there, with $\theta$ now least. A new violation would have an old finite closed witness. Name the thinning over the prefix. Lemma 9 preserves (10) on the original countable support. The resulting generic path contradicts membership in $B$.
+**Fusion and return (§§5.1–5.3, §6).** Fix a purported counterexample’s integer part $z$, shear parameters to $(u,v+zu)$ and decide the cutoff in (6). Lemmas 7 and 8 give finite readings with pure changes (11). Protect $\theta$ first. Fusion gives (5) uniformly and the full rate (10) separately at each coordinate. Every finite closed legal assignment is forceable. Freeze coordinates below $\theta$ in the prefix extension. Apply Theorem 6\* there, with $\theta$ now least. A new violation would have an old finite closed witness. Name the thinning over the prefix. Lemma 9 preserves (10) on the original countable support. The resulting generic path contradicts membership in $B$.
 
 **Preservation (§5.4).** The ground model satisfies ZFC + CH. Fusion applied to countable ordinal sequences preserves $\omega_1$. For the chain condition at $\omega_2$, pass to a $\Delta$-system whose countable root is an initial segment of every support. CH bounds the number of root tables by $\aleph_1$. Two matching root tables allow the disjoint tails to be combined. Countable readings bound the final continuum from above, and one new real at each stage gives the reverse bound.
 
@@ -56,14 +70,14 @@ Each use of Lemma 8 applies Lemma 7 once per protected coordinate. Activation be
 
 ## The finite conclusion used in Proposition 10
 
-**Strengthened conclusion of Theorem 6.** Under the [hypotheses of the table lemma](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L244-L293), there are one parameter $y=(u,v)\in Y$, one thinning with uniform loss $o(B_k)$, and one integer $m_0$ such that **every legal path through the thinned tables fails the hit test (2) in every bucket $m\ge m_0$**. With $x_m$ read from the first $\lceil qm\rceil+3$ digits on that path, this means
+**Strengthened conclusion of Theorem 6 (Theorem 6\* in v2).** Under the [hypotheses of the table lemma](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L244-L293), there are one parameter $y=(u,v)\in Y$, one thinning with uniform loss $o(B_k)$, and one integer $m_0$ such that **every legal path through the thinned tables fails the hit test (2) in every bucket $m\ge m_0$**. With $x_m$ read from the first $\lceil qm\rceil+3$ digits on that path, this means
 
 $$
 \operatorname{dist}(u x_m+v,O_n)>(C+1)2^{-m}
 \quad\text{for every }n\text{ in that bucket}.
 $$
 
-Distance to the empty set is infinite. This is the conclusion proved at the [end of §4](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L462-L495) and used in [§6](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L789-L800). The displayed statement of Theorem 6 gives its consequence for actual membership, since $|u(x-x_m)|\le C2^{-\lceil qm\rceil-3}$. The converse can fail even at a fixed input. With $ux+v=ux_m+v=0$ and $O_n=[2^{-n},2^{1-n}]$, membership always fails but the test passes at $n=m$ in every bucket.
+Distance to the empty set is infinite. This is the conclusion proved at the [end of §4](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L462-L495) and used in [§6](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L789-L800) (line links to v1). The displayed statement of Theorem 6 gives its consequence for actual membership, since $|u(x-x_m)|\le C2^{-\lceil qm\rceil-3}$. The converse can fail even at a fixed input. With $ux+v=ux_m+v=0$ and $O_n=[2^{-n},2^{1-n}]$, membership always fails but the test passes at $n=m$ in every bucket.
 
 ### Why one cutoff works
 
@@ -81,7 +95,7 @@ Use those strategies together as in §4.5. At any move only the equal-level stra
 
 In $V[G_\theta]$ fix the actual branches strictly below $\theta$. The tail now starts at $\theta$ in coordinate order. Any finite violation of the half-rate, activation, reading coherence or (6) could be closed under the original dependencies, adding the finitely many required frozen values. The resulting finite assignment consists of ground choices. It is legal and can be forced by imposing successive stems in increasing coordinate order, as in [lines 681–693](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L681-L693). That would contradict the original reading. Thus the finite hypotheses hold on all legal tail paths.
 
-**Apply Theorem 6 in the prefix model.** This is where $\dim_H Y>2t$ is needed. The selected parameter and cutoff may depend on the prefix generic. They work for all remaining paths. For each bucket close the moves reading its digits under the dependencies of the **new thinning**, including the old dependencies. Call that finite set $T_m$. Each dependency tree is finitely branching and has no infinite branch because each step strictly decreases the move in a well-order. König’s lemma makes the closure finite.
+**Apply Theorem 6\* in the prefix model.** This is where $\dim_H Y>2t$ is needed. The selected parameter and cutoff may depend on the prefix generic. They work for all remaining paths. For each bucket close the moves reading its digits under the dependencies of the **new thinning**, including the old dependencies. Call that finite set $T_m$. Each dependency tree is finitely branching and has no infinite branch because each step strictly decreases the move in a well-order. König’s lemma makes the closure finite.
 
 Take the product of the move alphabets on $T_m$. Keep rows legal at every move in $T_m$ and passing the test. A hitting path restricts to such a row. Conversely any such row extends by well-ordered recursion to a legal path with the same test result, since all the dependencies needed by its prescribed entries are already present. The strengthened conclusion says that this finite set of bad rows is empty for every $m\ge m_0$. No single finite set of moves must serve all buckets.
 
@@ -97,7 +111,7 @@ Choose prefix names for the thinning, parameter and cutoff. By Lemma 9 the thinn
 
 ### Scope of verification
 
-The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. The PDF is unchanged. This repository expands the Lean coverage to 100 axiom reports and 30 tests with altered statements.
+The [original article and accompanying files](https://github.com/Javilop/erdos-1154-hausdorff-dimension/tree/c6edf16e19595fe1209167d221ac7180eea0eefc) contain 13 finite axiom checks. This repository expands the Lean coverage to 100 axiom reports and 30 tests with altered statements. CI run [51807554755](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/runs/51807554755) on `10270d1` passed all of them, and v2 leaves `formal/` unchanged.
 
 * [FiniteCore](formal/FiniteCore.lean) covers option norms, game alternatives and finite counting.
 * [PureReading](formal/PureReading.lean) and [Fusion](formal/Fusion.lean) prove decision on a finite front, fusion and simultaneous reading on a single tree.
@@ -106,15 +120,15 @@ The [original article and accompanying files](https://github.com/Javilop/erdos-1
 * [TwoInputs](formal/TwoInputs.lean) proves a quantitative bound for closed grid squares using separation and modular arithmetic.
 * [Dimension](formal/Dimension.lean) proves the zero-dimensional slalom bound in Mathlib and derives the dichotomy and both negative conclusions **conditional on** the planar estimate and the trapping property. The [Lean guide](formal/README.md) states the exact boundary.
 
-The forcing construction, its preservation and reflection, and the independence argument are written mathematics. The two assertions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1154.lean) and a proof about what ZFC can decide have different logical forms. A successful workflow alone cannot establish independence.
+The forcing construction, its preservation and reflection, and the independence argument are written mathematics. The two assertions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/2f040ce97763173acd1c9057de4584b724545bb9/FormalConjectures/ErdosProblems/1154.lean) (file at commit `2f040ce`, unchanged at `main` commit `e86fe5e`) and a proof about what ZFC can decide have different logical forms. A successful workflow alone cannot establish independence. The positive half, `erdos_1154.variants.continuumHypothesis_field` under $\aleph_1=\mathfrak c$ (Mauldin's theorem), has a Lean proof registered as [Palomar PALOMAR-2026-12-13-000005](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005).
 
-To check the files and rebuild the article in a temporary directory, use Python 3.10 or later, Poppler and either Tectonic or a LaTeX installation with pdfLaTeX.
+To check the files and rebuild the article in a temporary directory, with the result copied to `build/paper.pdf`, use Python 3.10 or later, Poppler and either Tectonic or a LaTeX installation with pdfLaTeX.
 
 ```sh
 python3 -B checks/files.py
 bash checks/build.sh
 ```
 
-Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the proof, manuscript, code and internal checks. Anthropic Claude contributed to the positive construction and the review of earlier results. Claude also identified the need to state the uniform exclusion of late tests explicitly in the application of Theorem 6.
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the proof, manuscript, code and internal checks. Anthropic Claude contributed to the positive construction and the review of earlier results. Claude also identified the need to state the uniform exclusion of late tests explicitly in the application of Theorem 6, and prepared v2 of the article from three review passes.
 
 [Code under MIT](LICENSE) · [Paper and exposition under CC BY 4.0](LICENSE-DATA) · [Citation](CITATION.cff)

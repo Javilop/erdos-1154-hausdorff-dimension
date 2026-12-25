@@ -2,7 +2,7 @@
 
 This guide is for a referee checking §§4–6 of the manuscript, the part that the review of 22 December 2026 left unchecked: the table game (§4), the forcing, its iteration and its cardinal arithmetic (§5), and persistence through the tail (§6). It also says how these feed into §7, which the review did check.
 
-**Result of this pass: no mathematical error was found in §§3–6.** Five passages are compressed. They are written out in full below as G1–G5. The most important is G1: the *statement* of Theorem 6 is weaker than what Proposition 10 uses, while its *proof* gives the stronger finite form. That form is stated and proved here as Theorem 6\*. No step needs new mathematics, and `paper.tex` is unchanged.
+**Result of this pass: no mathematical error was found in §§3–6.** Five passages are compressed. They are written out in full below as G1–G5. The most important is G1: the *statement* of Theorem 6 is weaker than what Proposition 10 uses, while its *proof* gives the stronger finite form. That form is stated and proved here as Theorem 6\*. No step needs new mathematics. Version 2 of `paper.tex` (25 December 2026) now states Theorem 6\* and Lemma C (§6.6). The line numbers below refer to version 1.
 
 *Scope of this pass.* An AI model wrote this guide by a careful line-by-line reading, cross-checked by an independent hostile reading. No human set theorist has signed off on §§4–6. The Lean files formalize finite combinatorial pieces only (see §10). They formalize no forcing.
 
@@ -10,7 +10,7 @@ This guide is for a referee checking §§4–6 of the manuscript, the part that 
 
 ## 0. Text, numbering and structure
 
-* **Text.** [`paper.tex`](paper.tex) at commit `c6edf16`, the commit EPAD reviewed. Running `git diff c6edf16 HEAD -- paper.tex` gives no output, so the line numbers below also hold for the current head. Links of the form [L528–556](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L528-L556) point to that commit.
+* **Text.** Version 1 of [`paper.tex`](paper.tex), at commit `c6edf16`, the commit EPAD reviewed. It is unchanged through `10270d1`. All line numbers below refer to version 1. Version 2 at the current head adds Theorem 6\* after Theorem 6 (proved in a new §4.6), Lemma C before Proposition 10, three wording fixes in §§4–5 and a "Changes in v2" note. All other statements, and all theorem and equation numbers, are unchanged. Links of the form [L528–556](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.tex#L528-L556) point to that commit.
 * **Numbering (PDF).** Theorem 1 (main), Corollary 2, Lemma 3 (codes), Lemma 4 (growth via Ren–Wang), Lemma 5 (two-hit bound), Theorem 6 (table lemma), Lemma 7 (reading on one tree), Lemma 8 (reading in the iteration), Lemma 9 (thinning), Proposition 10 (persistence), Theorem 11 (union bound), Lemma 12 (reflection).
 * **Equations (PDF).** (1) exponents, (2) hit test, (3) $K$, (4) norm inequalities, (5) uniform rate, (6) word exclusion, (7) $\log H_\ell$, (8) $C_\ell,Q_\ell$, (9) restart product, (10) full rate, (11) pure strengthening, (12) trapping, (13) union bound. The EPAD review calls the codes lemma "Lemma 1". In the PDF it is Lemma 3.
 
@@ -179,7 +179,7 @@ Build $p=p_0\ge p_1\ge\cdots$ and $F_0\subseteq F_1\subseteq\cdots$ with $|F_n|\
 
 *Proof.*
 * After the tree reading at $i$ in round $n$, the rest of round $n$ touches only coordinates $<i$, by the decreasing order. A forced statement survives strengthening of the prefix.
-* Later rounds $n'>n$ touch $i$ only by $\le_{n'}$ steps, which keep all nodes of length $\le n'$, or leave $i$ alone (activation of a larger coordinate, or tail replacement above $\max F$).
+* Later rounds $n'>n$ touch $i$ only by $\le_{n'}$ steps, which keep all nodes of length $\le n'$, or leave $i$ alone. Activating a larger coordinate $i''$ is a $\le_{n'}$ step at $i$, through the Lemma-8 read of $\dot b_{i''}$ (counted in §4.4). Only the stem restriction at $i''$ and the tail replacement above $\max F$ leave $i$ alone.
 
 In increasing order the claim would fail: a later reading at a larger coordinate could thin the earlier-read coordinate at height $n+1$ with a $\le_n$ step. $\square$
 
@@ -321,7 +321,7 @@ $$\lambda(k)=2\log Q_k\prod_{\ell_0\le j<k}(1+C_j)+1+\log Q_k=o(B_k)$$
 (and by $0$ below $\ell_0$);
 2. for every bucket $m\ge m_0$ and every $\mathcal T^*$-legal path, test (2) fails for $y$ at $m$, that is, $\operatorname{dist}(ux_m+v,O_n)>(C+1)2^{-m}$ for every $n$ in the bucket.
 
-Since $|u(x-x_m)|\le C2^{-\lceil qm\rceil-3}$, part 2 implies the printed conclusion $ux+v\notin O_n$ for $n\ge m_0$. The converse fails, so the printed statement is too weak for Proposition 10. The membership form cannot be moved from paths in $V[G_\theta]$ to the generic path, because $ux+v\in O_n$ is not witnessed by a finite row. The **proof** in §4 proves part 2: Hit's payoff is "some bucket of the group passes (2)" (L347), and the proof ends with "all sufficiently late hits are excluded" (L494–495). The README at head already states this strengthened conclusion.
+Since $|u(x-x_m)|\le C2^{-\lceil qm\rceil-3}$, part 2 implies the printed conclusion $ux+v\notin O_n$ for $n\ge m_0$. The converse fails. Membership $ux+v\in O_n$ is not witnessed by a single finite row, so the proof of Proposition 10 uses part 2. The printed form would also suffice, by compactness. For fixed $n$ the legal paths form a compact space, $x$ depends continuously on the path and $O_n$ is closed, so the exclusion of $O_n$ is decided by a fixed finite number of digits, which is a finite and absolute fact. G1 is therefore a matter of presentation. The **proof** in §4 proves part 2: Hit's payoff is "some bucket of the group passes (2)" (L347), and the proof ends with "all sufficiently late hits are excluded" (L494–495). Version 2 of the paper states this as Theorem 6\*, with the compactness remark.
 
 The rest of this section is that proof, written out.
 
@@ -475,7 +475,7 @@ The proof uses no measurability anywhere.
 * **The prefix forces the hypotheses.** $p\restriction\theta$ forces them because any $G_\theta\ni p\restriction\theta$ extends to some $G\ni p$.
 * **Conclusion.** Proposition 10 traps $X$ in a countable union of zero-dimensional sets, contradicting $\dim X>0$. Theorem 1 follows with Lemma 4.
 
-*Sanity check.* For Borel or analytic $X,P$, inequality (13) is already a ZFC theorem, with strict inequality, by Bourgain's projection theorem. So the model extends a true definable statement to all sets.
+*Sanity check.* For Borel or analytic $P$ and any $X$ of positive dimension, inequality (13) is already a ZFC theorem by Bourgain's projection theorem. Only $P$ needs to be Borel or analytic. The inequality is strict when $0<\dim_HP<2$. At $\dim_HP=2$ it can be an equality ($P=\mathbb R^2$ gives image dimension $1=\tfrac12\cdot2$), and at $\dim_HP=0$ it is trivial. So the model extends a true definable statement to all sets.
 
 ---
 
@@ -492,6 +492,8 @@ The proof uses no measurability anywhere.
 | N2 | Prop. 10 | Decide $C$ and enlarge the box after the shear | One sentence (§7, steps 1–2) |
 | N3 | §4.3 | Sublists of length $\le K$ | $\le K-1$ suffices; harmless |
 
+Version 2 of the paper implements G1 (Theorem 6\*) and G4 (Lemma C). It also fixes three wordings: the union of requirements at a level-$\ell$ move (L421–425), the strict cost and the advance choice of $\ell_0$ (L413–416), and $\omega$-sequences of ordinals (L719–720). G2, G3 and G5 are adequate as printed and are expanded only here.
+
 ---
 
 ## 10. What Lean covers
@@ -504,7 +506,7 @@ The proof uses no measurability anywhere.
 | Finite certificates, freezing, uniform cutoff | `Persistence` | transfer between models |
 | Dimension deductions **conditional on** `Trapping` and `PlanarEstimate` | `Dimension` | Ren–Wang; the forcing |
 
-The CI run on head `c6edf16` (run 50943347961) succeeded, as audited by EPAD. Not formalized: the iteration, genericity, $\aleph_2$-c.c., Proposition 10, Lemma 12 and independence.
+CI run [51807554755](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/runs/51807554755) on commit `10270d1` succeeded: all 10 modules build, the 100 axiom reports match, and the fresh kernel replay passes. Version 2 changes no file in `formal/`. Not formalized: the iteration, genericity, $\aleph_2$-c.c., Proposition 10, Lemma 12 and independence.
 
 ---
 
@@ -526,7 +528,7 @@ The CI run on head `c6edf16` (run 50943347961) succeeded, as audited by EPAD. No
 ## References for cross-checking
 
 * J. Baumgartner, R. Laver, *Iterated perfect-set forcing*, Ann. Math. Logic 17 (1979) 271–288: fusion with $\le_{F,n}$ for CS iterations, and the $\aleph_2$-c.c. under CH.
-* M. Goldstern, *Tools for your forcing construction*, Israel Math. Conf. Proc. 6 (1993) 305–360: Fact 1.17 (conditions at limits), Lemma 1.20 (no new reals at limits of uncountable cofinality), Cor. 3.19 (properness iteration), Cor. 6.6 ($\omega^\omega$-bounding preserved), 6.35 (Sacks property preserved); the Introduction states the $\aleph_2$-c.c. under CH.
+* M. Goldstern, *Tools for your forcing construction*, Israel Math. Conf. Proc. 6 (1993) 305–360: Fact 1.17 (conditions at limits), Lemma 1.20 (no new reals at limits of uncountable cofinality), Cor. 3.19 (properness iteration), Cor. 6.6 ($\omega^\omega$-bounding preserved), 6.35 (definition of the Sacks property) and the remark after it (preservation of the Sacks property under CS iterations); the Introduction states the $\aleph_2$-c.c. under CH.
 * S. Shelah, *Proper and Improper Forcing*, Springer (1998), Ch. III; S. Shelah, *Proper Forcing*, LNM 940 (1982).
 * T. Jech, *Set Theory*, 3rd ed. (2003), Ch. 31, Thm 31.15.
 * A. Rosłanowski, S. Shelah, *Norms on possibilities I*, Mem. AMS 141 (1999), no. 671: norm-based tree forcings.

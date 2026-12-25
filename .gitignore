@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 formal/.lake/
 formal/logs/
+/build/
