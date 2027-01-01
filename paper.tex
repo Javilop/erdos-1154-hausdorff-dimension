@@ -55,7 +55,7 @@ intermediate Hausdorff dimension\par}
 {\large Javi Lopez\par}
 \vspace{3pt}
 {\small With OpenAI Codex \quad $\cdot$ \quad 22 December 2026,
-revised 1 January 2027 (v2.1.1)\par}
+revised 1 January 2027 (v2.1.2)\par}
 \end{center}
 \begin{abstract}
 We give a relative consistency proof that every subring of the reals has
@@ -695,43 +695,117 @@ ground set, there is $r\le_{F,n}p$ reading the name by a finite
 ground table on finite prefixes of the branches $S^i$ for $i\in F$.
 \end{lemma}
 \begin{proof}
+Write $p\Vdash\tau\in X$, omitting check accents on canonical
+names for ground objects. We will use the following prefix operation.
+If $s\in P_\beta$, $\alpha\le\beta$ and $u\le s\rst\alpha$, put
+$u$ below $\alpha$ and keep the names of $s$ on $[\alpha,\beta)$.
+This gives a condition below $s$. Indeed its support is countable.
+At each successive coordinate the new prefix strengthens the old
+prefix, so it forces validity of the unchanged name. At a limit
+$\lambda$ the restrictions already constructed agree. Their union has
+support in the fixed set $\operatorname{dom}(u)\cup
+\operatorname{dom}(s)$, and each required comparison at $\xi<\lambda$
+was forced by the prefix at $\xi$. These are exactly the requirements
+of the countable support limit. In particular any dense open
+requirement on a prefix can be met by strengthening there.
+
+\smallskip\noindent\emph{Selecting a deciding condition.}
 Induct on $\cnt F$ for all lengths at once. For $F=\varnothing$
-decide the name. Otherwise take $i=\max F$ and $j=i+1$. Let
-$\mathcal D$ be the set of conditions below $p$ deciding the name,
-and attach each decision to its condition. The restrictions to $j$
-of members of $\mathcal D$ are dense below $p\rst j$. Indeed one
-can strengthen that prefix arbitrarily, keep the old tail names
-and then decide. In $P_j$ select a name for a ground $q\in\mathcal D$
-with $q\rst j\in G_j$, below $p\rst j$.
+take an extension deciding $\tau$. Otherwise let $i=\max F$ and
+$j=i+1$. In the ground model set
+\[
+  \mathcal D=\{q\le p:q\text{ decides }\tau\},
+  \qquad q\Vdash \tau=a_q\quad(a_q\in X,\ q\in\mathcal D).
+\]
+The restrictions $q\rst j$ for $q\in\mathcal D$ are dense below
+$p\rst j$. Given any stronger prefix, keep the tail of $p$ as above
+and then decide $\tau$. Thus below $p\rst j$ we can take a
+$P_j$-name $\dot q$ for the first member of $\mathcal D$ in a fixed
+ground well-order whose restriction to $j$ belongs to $G_j$.
+This selection uses only $G_j$. It does not yet put the selected
+condition in $G_\delta$.
 
-In $V[G_i]$ use Lemma~\ref{one} at coordinate $i$ to read $q$ itself.
-This gives a name for a pure strengthening at $i$ and a name for a
-finite table of ground conditions indexed by finite prefixes of
-$S^i$. The table belongs to a fixed ground set, since finite lists of
-ground objects are ground objects. By induction read that table below
-$i$ using $F\mathbin{\backslash}\{i\}$, and retain the pure tree
-name at $i$. The resulting prefix of length $j$ is pure at the
-protected coordinates and reads $q$ from a fixed finite subset
-of $\mathcal D$.
+\smallskip\noindent\emph{Reading the selection.}
+In $V[G_i]$ with $p\rst i\in G_i$, the two-step definition of $P_j$
+makes $\dot q$ a name at the single tree coordinate $i$.
+The tree $p(i)$ forces its value into the ground set $\mathcal D$.
+Lemma~\ref{one} gives a tree $U\le_n p(i)$ and a table $\psi$
+on prefixes of some finite height $h$ such that
+$U\Vdash\dot q=\psi(S^i\rst h)$. Fill unused entries from
+$\mathcal D$. The pair $(h,\psi)$ belongs to a fixed ground set
+of finite tables, since each input is a finite sequence of ground
+options and each output is a ground condition. Use the maximum
+principle to choose $P_i$-names for $U$ and $(h,\psi)$ below $p\rst i$.
 
-For the tail choose, according to this table, the subsequent names
-of the selected $q$. The support needed is countable since the
-range of the table is finite. To verify the mixture, induct along
-the tail. Below any strengthening of the prefix constructed so far,
-first decide $q$ by strengthening through $j$. Refine that initial
-segment further to a common refinement with $q\rst j$. This is
-possible because its membership in $G_j$ is forced. Retaining
-subsequent names of the strengthening now gives a refinement of
-the corresponding prefix of $q$, by the coordinatewise iteration
-order. Such common refinements are dense. They ensure validity of
-the next chosen tree name and its inclusion in the old tree. At
-limits take the prescribed countable support. The assembled names
-form a condition since each proper initial restriction is one, and
-the comparisons at limit coordinates use only the coordinatewise
-definition of the countable support order; compare \cite{Gold}. The
-same density
-argument at the end forces the recorded decision of $q$. There
-are no protected coordinates in this tail.
+Apply the induction hypothesis to the name for $(h,\psi)$ on $P_i$
+with $F\setminus\{i\}$. Append the name for $U$ at $i$ to the
+resulting prefix. This gives $r_j\le_{F,n}p\rst j$. The table
+from the induction hypothesis has finite range, so we can pad the finitely many possible
+tables $\psi$ to their maximum height by ignoring surplus entries. Their composition reads
+$\dot q$ from $F$, and its range is a finite $Q\subseteq\mathcal D$.
+At each protected coordinate we used a single $\le_n$ comparison.
+
+\smallskip\noindent\emph{Mixing the tail names.}
+For each $\xi\in[j,\delta)$ in the union of the supports of
+$Q$, define the $P_\xi$-name $R_\xi$ as follows. In a $P_\xi$-generic
+extension first evaluate $\dot q$ using $G_j$. If the result
+is $q\in Q$, use the tree $q(\xi)[G_\xi]$, with the full tree
+at an omitted coordinate. If there is no selection
+in $Q$ or the selected name fails to give a condition, use the
+full tree. This prescription gives a normalized name by taking the pairs $(v,s)$ for which $v\in P_\xi$
+forces the node $s$ into the prescribed tree. In particular the
+choice of a ground name uses $G_j$, while the tree it names may
+depend on the whole $G_\xi$. Elsewhere in the tail set $R_\xi$ to the full tree.
+
+Let $r_\alpha$ for $j\le\alpha\le\delta$ be the restriction to
+$\alpha$ of the assignment consisting of $r_j$ followed by these
+names. Its support is contained in the countable ground set
+\[
+ \operatorname{dom}(r_j)\ \cup\ \bigcup_{q\in Q}\operatorname{dom}(q).
+\]
+At each $\alpha$ we show that $r_\alpha\in P_\alpha$,
+that $r_\alpha\le p\rst\alpha$ and that $E_\alpha$ is dense below
+$r_\alpha$, where
+\[
+ E_\alpha=\{v\le r_\alpha:\ \exists q\in Q\
+   (v\rst j\Vdash\dot q=q\ \text{ and }\ v\le q\rst\alpha)\}.
+\]
+
+\emph{Condition and comparison.}
+At $j$ the first two assertions hold by construction. Given all three
+assertions at $j\le\xi<\delta$, every $v\in E_\xi$ forces that the selected $q$ has
+$q\rst\xi\in G_\xi$. Hence $v$ forces that $q(\xi)$ is a condition
+below $p(\xi)$, since $q\le p$. It also forces $R_\xi=q(\xi)$.
+Since this holds densely, $r_\xi$ forces
+$R_\xi\in\PP$ and $R_\xi\subseteq p(\xi)$. This proves the first
+two assertions at $\xi+1$. At a limit $\alpha>j$ the fixed support bound and the
+comparisons already proved at every $\xi<\alpha$ give both assertions
+by the definition of $P_\alpha$.
+
+\emph{Density at each stage, including limits.}
+Once the first two assertions hold at $\alpha$, take $s\le r_\alpha$.
+Extend $s\rst j$ to decide $\dot q=q$. This extension forces
+$q\rst j\in G_j$, so it is compatible with $q\rst j$. Take a
+common refinement $u$ and replace the prefix of $s$ by $u$, obtaining
+$v\le s$. We claim $v\le q\rst\alpha$. Through $j$ this is the
+choice of $u$. If $j\le\xi<\alpha$ and $v\rst\xi\le q\rst\xi$,
+then $v\rst\xi$ forces that $q(\xi)$ is valid because
+$q\rst\xi$ does. Thus
+\[
+ v\rst\xi\Vdash v(\xi)=s(\xi)\ \subseteq\ R_\xi=q(\xi).
+\]
+Here inclusion uses $s\le r_\alpha$ and the equality on the right
+uses the decision through $j$. At each limit below or equal to
+$\alpha$ these coordinatewise comparisons give the comparison of
+the restrictions. Hence $v\in E_\alpha$. This argument works
+also for $\alpha=j$. A single prefix refinement works for the
+entire tail. In particular we need no common lower bound for an
+infinite sequence of choices of $u$.
+
+Finally each $v\in E_\delta$ forces $\tau=a_q$ for the same $q$
+read by the composed table. By density $r_\delta$ forces this
+reading with outputs relabelled by $q\mapsto a_q$. No further
+strengthening at $F$ was used to define $r_\delta$.
 \end{proof}
 
 \subsection{Fusion and tables}\label{sec:fusion}
@@ -825,17 +899,105 @@ choose such tail tables in the extension by that prefix, keeping
 the original countable support.
 \end{lemma}
 \begin{proof}
-For the second assertion use names over the prefix for the new
-tables, freezing the earlier branches at their actual values. For
-the first assertion take the prefix empty. Include old dependencies
-when enlarging a table. At coordinate $i$ the earlier choices are
-already available in $V[G_i]$. Evaluate the new tables for this
-coordinate along all its surviving finite stems. This gives a
-nonempty tree without terminal nodes, contained in the old one.
-By induction the prefix strengthens the old prefix, so the old
-tree has the full rate in this model. The uniform loss preserves
-that rate. At limits all names are on the same countable support.
-This gives the required condition by the iteration order.
+Write $p$ for the table condition and $I$ for its recorded countable
+support, including recorded full trees. We prove the assertion with
+a fixed prefix $p\rst\theta$, taking $\theta=0$ for the first case.
+Choose $P_\theta$-names below this prefix for the thinned tables on
+$I\setminus\theta$, with earlier branches frozen. Use the union of old and new dependencies, letting each table
+ignore unused arguments. Include all previous moves of the same
+coordinate among the dependencies of a move.
+The new tables and dependencies may vary with $G_\theta$. The set
+$I$ itself is fixed in the ground model.
+
+\smallskip\noindent\emph{What a later extension can use.}
+In $V[G_\theta]$ choose a sequence $e_k\ge0$ bounding the losses
+on all surviving histories at level $k$ with $e_k/B_k\to0$.
+We may round up to integers and choose a prefix name for this
+sequence too. In any further extension the following assertions
+remain true at a legal history of a tail move. The new family
+is a nonempty subfamily of the old one and the loss is at most $e_k$. To see this, close the strict dependencies of the move under
+both systems of dependencies. This set is finite by finite branching
+and descent in the coordinate-first well-order. All its moves
+precede the move under test. A counterexample history restricts to
+a legal assignment there, even if the family under test were empty.
+The assignment is a finite list of objects of $V[G_\theta]$, so it
+already belongs to that model. There it extends to a path by the recursion of
+Section~\ref{sec:table}. The two finite families and their norms
+are the same in both models. This would give a counterexample in
+$V[G_\theta]$. Also $e_k/B_k\to0$ persists, by the integer
+quantifiers in the definition of convergence for this sequence.
+
+\smallskip\noindent\emph{The induction.}
+We construct coherent $r_\xi$ for $\theta\le\xi\le\delta$, supported
+on $I\cap\xi$, satisfying both conditions below.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $r_\xi\in P_\xi$, $r_\xi\le p\rst\xi$ and
+      $r_\xi\rst\theta=p\rst\theta$.
+\item $r_\xi$ forces that the generic choices at all recorded
+      coordinates in $[\theta,\xi)$ form a legal history for
+      the thinned tables, with the frozen prefix.
+\end{enumerate}
+Start with $r_\theta=p\rst\theta$. The tail history is empty.
+If $\theta\le i<\delta$ and $i\notin I$, extend by the full tree.
+The recorded history is unchanged and $p(i)$ is the full tree too.
+
+Suppose $i\in I$, $i\ge\theta$, and work in $V[G_i]$ with
+$r_i\in G_i$. By (a) the old tree $T=p(i)[G_i]$ is a condition
+\emph{in this model}. By (b) the earlier tail choices are legal.
+Build $U$ starting with the empty sequence. At each node $s$ already
+built, of length $k$, use as $\Succ_U(s)$ the family in the new
+table for $(i,k)$, evaluated on those earlier branches and $s$.
+These are all the arguments needed, by the coordinate-first order.
+Inductively $s$ is a legal continuation at $i$ and belongs to $T$.
+This holds at the root. At each step the finite-history argument
+above gives
+\[
+  \varnothing\ne\Succ_U(s)\subseteq\Succ_T(s),\qquad
+  \log\wt(\Succ_U(s))\ge \log\wt(\Succ_T(s))-e_k .
+\]
+Here the old family is exactly $\Succ_T(s)$ by the table
+representation forced below $p\rst i$. Every allowed next option
+therefore continues both histories. Thus $U$ is a subtree of $T$
+without terminal nodes. Taking the minimum first over the surviving
+level and then using that it is a subset of the old level gives
+\[
+ \min_{s\in U,\ \cnt s=k}\frac{\log\wt(\Succ_U(s))}{B_k}
+ \ \ge\
+ \min_{s\in T,\ \cnt s=k}\frac{\log\wt(\Succ_T(s))}{B_k}
+   -\frac{e_k}{B_k}.
+\]
+Taking lower limits gives \eqref{fullrate} for $U$. This uses the
+full rate of $T$ under the actual prefix, beyond the uniform
+half-rate estimate on arbitrary legal histories.
+
+The recursion defining $U$ is on finite nodes, using the
+$P_\theta$-names lifted to $P_i$ and the earlier branches.
+It does not use the branch at $i$.
+Normalize its name as in Lemma~\ref{iteration}, taking the full tree
+if $r_i\notin G_i$. Append this name to $r_i$. The calculation
+proves (a) for $r_{i+1}$. In the extension the new generic branch
+has every finite prefix in $U$, since restrictions to stems of any
+given length are dense below $U$. Its choices thus follow the
+new tables at $i$, and the earlier ones are unchanged. This proves
+(b).
+
+\begin{samepage}
+\smallskip\noindent\emph{Limit stages.}
+For a limit $\lambda>\theta$ take the union of the coherent
+assignments below $\lambda$. Its domain is contained in the one
+countable ground set $I\cap\lambda$. For $\theta\le i<\lambda$ its
+restriction to $i+1$ is $r_{i+1}$, and below $\theta$ it agrees
+with $p$.
+Consequently the requirement at $i$ and the comparison with $p(i)$
+are forced by its restriction to $i$. This proves (a) at $\lambda$,
+even if the support is cofinal. If (b) failed, a violating move
+$(i,k)$ would already have the same choices and table arguments in
+the projection to $G_{i+1}$, contrary to (b) there. Thus (b) holds
+at $\lambda$ as well. This constructs $r_\delta$ in the original
+iteration. All names in the tail refer only to coordinates below
+the one where they are used. The support was chosen before passing
+to the prefix extension.\qedhere\par
+\end{samepage}
 \end{proof}
 
 \subsection{Cardinals and size of the continuum}\label{sec:cc}
@@ -1247,6 +1409,13 @@ the definition of $E$.
 
 Version~2.1.1 clarifies, following a referee comment at Erd\H{o}s
 Problem a Day, that $U\le_n T$ is a relation on conditions in $\PP$.
+
+Version~2.1.2 expands the proofs of Lemmas~\ref{iteration}
+and~\ref{thin} at the request of Erd\H{o}s Problem a Day. The first
+proof gives the mixed names and a dense set at each stage. The
+second constructs the thinned trees in the original iteration and
+tracks legality through limits. All statements and their numbering
+are unchanged.
 
 \begin{thebibliography}{99}
 \bibitem{E}

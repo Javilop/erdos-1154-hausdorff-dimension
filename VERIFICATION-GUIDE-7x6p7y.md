@@ -1,5 +1,7 @@
 # Verification guide for the forcing part (EPAD submission 7x6p7y, Erdős #1154)
 
+**Version 2.1.2.** [Lemma 8](paper.tex#L692-L809) now constructs the tail names explicitly and proves the density assertion at successors and limits. [Lemma 9](paper.tex#L894-L1001) checks the full rate in each prefix model and the legality of the generic choices at every limit. The ground support stays fixed even for thinnings chosen after a prefix. All statements, numbers and Lean files are unchanged. These two proofs are written mathematics.
+
 This guide is for a referee checking §§4–6 of the manuscript, the part that the review of 22 December 2026 left unchecked: the table game (§4), the forcing, its iteration and its cardinal arithmetic (§5), and persistence through the tail (§6). It also says how these feed into §7, which the review did check.
 
 **Result of this pass: no mathematical error was found in §§3–6.** Five passages are compressed. They are written out in full below as G1–G5. The most important is G1: the *statement* of Theorem 6 is weaker than what Proposition 10 uses, while its *proof* gives the stronger finite form. That form is stated and proved here as Theorem 6\*. No step needs new mathematics. Version 2 of `paper.tex` (25 December 2026) now states Theorem 6\* and Lemma C (§6.6). The line numbers below refer to version 1.
@@ -141,7 +143,7 @@ $P_\delta$ is the countable-support (CS) iteration of $\dot{\mathbb P}$, the $P_
 
    *Density.* Let $s\le r\restriction\xi$. Extend $s\restriction j$ to $s_1$ deciding $\dot q=q$. Since $s_1\Vdash q\restriction j\in G_j$, there is $s_2\le s_1,q\restriction j$. Put $s_3=s_2{}^\frown s\restriction[j,\xi)$. Then $s_3\le s$. Moreover $s_3\le q\restriction\xi$ coordinatewise: for $\eta\in[j,\xi)$, $s_3\restriction\eta\Vdash s(\eta)\le r(\eta)=\dot q(\eta)=q(\eta)$. So the conditions below some $q\restriction\xi$ that force $\dot q=q$ are dense below $r\restriction\xi$, and $r\restriction\xi\Vdash\dot q\restriction\xi\in G_\xi$.
 
-   This uses only the definition of the CS order, at successors and limits alike. Equivalently, use the standard fact $p\in G_\lambda\iff\forall\alpha<\lambda\ p\restriction\alpha\in G_\alpha$ (Goldstern, *Tools*, Fact 1.17). That fact is what the paper's "the same density argument at the end" (L607–609) relies on.
+   The density proof works directly at successor and limit stages. For comparison, [Goldstern, Fact 1.17](https://dmg.tuwien.ac.at/goldstern/www/papers/tools.pdf#page=11) describes membership of a ground condition in the generic filter at a limit. The explicit proof in v2.1.2 uses the common refinement through $j$ and the coordinatewise order.
 7. At $\xi=\delta$, $r\Vdash\dot q\in G$, hence $r\Vdash\tau=a_{\dot q}$. The composite table is $\Phi(\vec\sigma)=a_{\psi(\sigma_i)}$ with $\psi=\Phi'(\vec\sigma\restriction F\setminus\{i\})$. It is finite and in $V$. The steps at $F\setminus\{i\}$ come from $r'$, and the step at $i$ is $\dot U\le_n p(i)$. That is one $\le_n$ step per protected coordinate. $\square$
 
 *Standard template.* This is the Baumgartner–Laver fusion for CS iterations (Baumgartner–Laver, *Iterated perfect-set forcing*, Ann. Math. Logic 17 (1979)). The paper re-proves it because the losses in (11) must be counted.
@@ -273,7 +275,7 @@ Hence all cardinals $\ge\aleph_2$ are preserved, and with §5.1 the extension is
 
 ### 5.4 Remark: $\mathfrak d=\operatorname{cov}(\mathcal M)=\aleph_1$ and $\operatorname{non}(\mathcal N)=\aleph_2$ in the final model
 
-This is not stated in the paper. It is a useful sanity check against other recent work.
+Version 2.1 includes this observation in §5.4. It is a useful check against other recent work.
 
 **(a) $\mathfrak d=\aleph_1$, hence $\operatorname{cov}(\mathcal M)=\mathfrak b=\aleph_1<\mathfrak c$.** By §5.1, $\omega^\omega\cap V$, which has size $\aleph_1$ by CH, is dominating. For any dominating $D$, $\omega^\omega=\bigcup_{f\in D}\{x:x\le^*f\}$, and each set on the right is a countable union of compact nowhere dense sets, hence meager. So $\operatorname{cov}(\mathcal M)\le\mathfrak d$.
 

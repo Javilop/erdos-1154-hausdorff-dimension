@@ -1,8 +1,8 @@
 # A model with no real subring of intermediate Hausdorff dimension
 
-**Javi Lopez · 22 December 2026 · v2.1.1, 1 January 2027**
+**Javi Lopez · 22 December 2026 · v2.1.2, 1 January 2027**
 
-[Paper v2.1.1 (PDF, CI artifact)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.pdf) · [Lean guide](formal/README.md) · [Review notes](REVIEW-NOTES.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
+[Paper v2.1.2 (PDF, CI artifact)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c6edf16e19595fe1209167d221ac7180eea0eefc/paper.pdf) · [Lean guide](formal/README.md) · [Review notes](REVIEW-NOTES.md) · [Checks](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions)
 
 **For referees:** the [verification guide for the forcing part](VERIFICATION-GUIDE-7x6p7y.md) checks §§4–6 line by line and states the finite form of Theorem 6 used in Proposition 10. Version 2 of the paper states it as Theorem 6\*.
 
@@ -16,7 +16,9 @@
 
 **Version 2.1.** After a further review pass and a red-team pass, v2.1 adds the Héra–Shmerkin–Yavicoli and Orponen–Shmerkin citations showing that the Ren–Wang theorem applies to arbitrary sets, a remark that both constructions preserve inaccessible cardinals (with the consequence for the Lean statements), a paragraph on cardinal characteristics of the model, a written-out $\aleph_2$-chain-condition amalgamation and small corrections of wording. No theorem, lemma or equation number changed.
 
-**Version 2.1.1.** Following [the EPAD review](https://erdosproblemaday.com/submission/7x6p7y), [§5.1](paper.tex#L621-L644) explicitly defines $U\le_n T$ for two conditions in $\mathbb P$. Both satisfy the full rate. The one-step inequality can guarantee only a lower bound of $1-\eta_n$ on its own. The [fusion argument](paper.tex#L772-L793) proves the full rate for the intersection separately. All proofs, displayed formulas and theorem numbers are unchanged from [v2.1](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c9394da51188b0cb56bebd542ae438b6a211f92c/paper.tex).
+**Version 2.1.1.** Following [the EPAD review](https://erdosproblemaday.com/submission/7x6p7y), [§5.1](paper.tex#L621-L644) explicitly defines $U\le_n T$ for two conditions in $\mathbb P$. Both satisfy the full rate. The one-step inequality can guarantee only a lower bound of $1-\eta_n$ on its own. The [fusion argument](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/e5d0e30059ba03940b16117e827ed59c795d2170/paper.tex#L772-L793) proves the full rate for the intersection separately. All proofs, displayed formulas and theorem numbers are unchanged from [v2.1](https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/c9394da51188b0cb56bebd542ae438b6a211f92c/paper.tex).
+
+**Version 2.1.2.** [Lemma 8](paper.tex#L692-L809) now constructs the tail names explicitly and proves the density assertion at successors and limits. [Lemma 9](paper.tex#L894-L1001) checks the full rate in each prefix model and the legality of the generic choices at every limit. The ground support stays fixed even for thinnings chosen after a prefix. All statements, numbers and Lean files are unchanged. These two proofs are written mathematics.
 
 **Where the PDF is.** The authoritative PDF of the current version is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-1154-hausdorff-dimension/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
 * The job compiles `paper.tex` with `checks/build.sh`, which fails on any LaTeX warning or unresolved reference, and prints the PDF's SHA-256 in its log.
@@ -47,7 +49,7 @@ If both models exist relative to the consistency of ZFC, the axioms alone cannot
 
 ## How the finite games control the forcing tail
 
-[Manuscript source (v2.1.1), §§2–7](paper.tex)
+[Manuscript source (v2.1.2), §§2–7](paper.tex)
 
 **Target (§6, Proposition 10).** Fix $\theta<\delta$ in the countable-support iteration. In $V[G_\theta]$ take bounded $Y\subset\mathbb R^2$ with $\dim_H Y>2t$ and a line code of exponent $0<t<1$. In $V[G_\delta]$, every real $x$ with $ux+v\in B$ for all $(u,v)\in Y$ lies in an integer translate of the zero-dimensional slalom set $Z(S^\theta)$. Keep the old points of $Y$ and evaluate the limsup code for $B$ on all final reals. Only the prefix model needs the dimension bound.
 
