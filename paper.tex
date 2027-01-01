@@ -55,7 +55,7 @@ intermediate Hausdorff dimension\par}
 {\large Javi Lopez\par}
 \vspace{3pt}
 {\small With OpenAI Codex \quad $\cdot$ \quad 22 December 2026,
-revised 1 January 2027 (v2.1.2)\par}
+revised 1 January 2027 (v2.1.3)\par}
 \end{center}
 \begin{abstract}
 We give a relative consistency proof that every subring of the reals has
@@ -120,6 +120,11 @@ provable in Lean with Mathlib unless that theory is inconsistent. The
 interpretation in \cite{Car} was given for Lean~3, and we do not check
 here that it covers every feature of Lean~4.
 
+Erd\H{o}s and Volkmann \cite{EV} constructed additive subgroups
+of the real line of every Hausdorff dimension in $[0,1]$. The
+multiplicative constraint changes the problem. See Bourgain
+\cite{BouRing} on the ring conjectures and \cite{BouSP} on
+discretized sum-product and projection estimates.
 Edgar and Miller \cite{EM} proved a stronger dichotomy for analytic
 subrings, in which the positive-dimensional ring is all of $\R$.
 We make no such identification in Theorem~\ref{main}. Lin \cite{Lin}
@@ -167,13 +172,17 @@ a code of exponent $b$. Each such code represents a set of
 dimension at most $b$.
 \end{lemma}
 \begin{proof}
-Use covers of arbitrarily small mesh with summable total $b$-cost as
-small as desired. A set of positive diameter $r$ meets at most a
-constant number of dyadic cells of side in $[r,2r)$, and singletons
-can be covered at arbitrary small cost. Make the sum of the $b$-powers
-of the side lengths over all covers less than one. Grouping by level
-gives the lists and covering at arbitrarily fine scales gives the
-limsup assertion. Conversely, for $b'>b$ the tail cost is bounded by
+Fix $c=(2\cdot 4^h 2^b)^{-1}$. For each $i\ge1$ take a countable
+cover of mesh less than $2^{-i-1}$ and total $b$-cost less than
+$c\,2^{-i}$. An element of positive diameter $r$ can be covered
+by at most $4^h$ closed dyadic cells of side in $[r,2r)$, including
+boundary overlaps. Their total side-length cost over all covers
+is less than $1/2$. Cover the countably many singleton occurrences
+by cells of side less than $2^{-i}$ in cover $i$, spending less
+than $1/2$ in total. Thus the number of cells at level $n$ times
+$2^{-bn}$ is less than one. This gives the required list size.
+Every point is covered at levels tending to infinity because the
+mesh of the converted covers tends to zero. Conversely, for $b'>b$ the tail cost is bounded by
 a constant times a tail of $\sum_n 2^{(b-b')n}$.
 \end{proof}
 
@@ -214,9 +223,13 @@ $q>1$, $0<\epsilon<1$ and $b,b'$ with
 \begin{equation}\label{exps}
   2qt+4\epsilon<b<b'<d .
 \end{equation}
-Use sufficiently large consecutive integers $j$, let $m=\floor{q^j}$
-and group the indices $m\le n<\floor{q^{j+1}}$ into a \emph{bucket}
-indexed by $m$. In this section $x$ ranges over $[0,1]$. Let $x_m$
+For each sufficiently large integer $j$ put
+$m_j=\floor{q^j}$, the greatest integer at most $q^j$. The $m_j$
+are then strictly increasing. Use the integer level $m=m_j$ for
+the \emph{bucket} of indices $m_j\le n<m_{j+1}$. Since
+$m_{j+1}\le q^{j+1}<q(m_j+1)$, the rounding contributes at most
+a fixed factor $2^{qt}$ to the bound $2^{qtm}$ on each list size.
+In this section $x$ ranges over $[0,1]$. Let $x_m$
 be its truncation to $\ceil{qm}+3$ binary places, using the given
 binary expansion. We say $x$ hits $y=(u,v)$ in bucket $m$ if
 \begin{equation}\label{hit}
@@ -1001,11 +1014,20 @@ to the prefix extension.\qedhere\par
 \end{proof}
 
 \subsection{Cardinals and size of the continuum}\label{sec:cc}
-Take $\delta=\omega_2$ in a ground model satisfying $\CH$. The
-same fusion, with one ordinal name from a sequence read per round
-in place of a binary prefix, bounds any name for an
-$\omega$-sequence of ordinals by a ground countable set. This
-proves preservation of $\omega_1$ at every length.
+Take $\delta=\omega_2$ in a ground model satisfying $\CH$. At any
+length $\eta\le\delta$, suppose $p\in P_\eta$ forces $\dot f$ to
+be an $\omega$-sequence of ordinals. For each $n$ the ordinals
+decided as $\dot f(n)$ by some condition below $p$ form a ground
+set. Apply Replacement to the set of conditions deciding that
+coordinate, each of which decides a unique value. Their union over
+$n$ is a fixed ground set containing the range of $\dot f$ in every
+extension through $p$, by density of decisions. Apply
+Lemma~\ref{iteration} with that target set in the fusion of
+Section~\ref{sec:fusion}, reading one coordinate per round in
+place of a binary prefix. The union of the finite ranges of the
+ground tables is a countable ground set containing the range
+under the fused condition. This proves preservation of $\omega_1$
+at every length.
 
 The iteration has the $\aleph_2$ chain condition. Given $\aleph_2$
 conditions, first strengthen each to the dense table form of
@@ -1247,17 +1269,35 @@ extension satisfies
 \]
 where $AA$ is the set of pairwise products. To see this, first
 $\HH(A^2)\ge 2a$ even without measurability. Here is a direct
-argument. For $0<s<a$ take any sufficiently fine cover of $A^2$ by
-half-open dyadic squares $I_i\times J_i$. For each $x\in A$,
-$\sum_{i:x\in I_i}|J_i|^s\ge1$ by the infinite $s$-measure of $A$.
-Give each horizontal cell $I$ weight $c_I=\sum_{i:I_i=I}|J_i|^s$.
-Choose $r$ uniformly from $(0,1)$, selecting cells where the
-cumulative weight from the largest scale down first reaches $r$
-along a chain of nested cells. The selected cells cover $A$ for
-each $r$ and each cell has selection probability at most its
-weight. The expected cost is thus at most $\sum_i |I_i|^{2s}$ and
-at least one at fine mesh. Dyadic covers suffice as in
-Lemma~\ref{code}. Let $s$ increase to $a$.
+argument. For $0<s<a$, by countable stability choose a bounded
+$B=A\cap[-L,L]$ with $\HH B>s$. At sufficiently fine mesh every
+interval cover of $B$ costs at least one in exponent $s$.
+Cover $B^2$ by half-open dyadic squares $I_i\times J_i$ of such
+mesh. If $\sum_i |I_i|^{2s}$ is infinite there is nothing to prove.
+Otherwise each
+\[
+ c_I=\sum_{i:I_i=I}|J_i|^s
+\]
+is finite, since every term with $I_i=I$ contributes the same
+positive amount $|I|^{2s}$ to that finite sum. For each $x\in B$,
+the intervals $J_i$ with $x\in I_i$ cover $B$. Hence
+$\sum_{I\ni x}c_I\ge1$.
+
+Choose $r$ uniformly in $(0,1)$. For each cell of positive weight
+let $a_I$ be the sum of weights of its strict ancestors, starting
+at the coarsest allowed mesh. Select $I$ when
+$a_I<r\le a_I+c_I$. Along the unique dyadic chain through each
+$x\in B$ a finite partial sum reaches $r$, so the selected cells
+cover $B$ for every $r$. Each selection has probability at most
+$c_I$. Taking expectations in the cost gives
+$1\le\sum_I c_I|I|^s=\sum_i |I_i|^{2s}$. Only the countable
+family of cells is randomized, with no measurability required of $B$.
+An arbitrary positive-diameter covering set of diameter $\rho$ fits
+in at most $4^2$ half-open dyadic squares of side in $[\rho,2\rho)$.
+Singletons cost arbitrarily little. This conversion bounds the
+dyadic cost by a fixed multiple of the original cost up to an
+arbitrarily small error. Thus $\HH(A^2)\ge\HH(B^2)\ge2s$.
+Let $s$ increase to $a$.
 
 Set $F=A\times(AA+A)$. For line parameters in $A^2$, the part of
 the corresponding line over $A$ lies in $F$. Ren--Wang now gives
@@ -1417,6 +1457,12 @@ second constructs the thinned trees in the original iteration and
 tracks legality through limits. All statements and their numbering
 are unchanged.
 
+Version~2.1.3 spells out the integer bucket endpoints, the cover
+budget in Lemma~\ref{code}, the ground target set for ordinal
+names and the bounded dyadic reduction in the expansion argument.
+It adds historical references and a direct link to Yu's preprint.
+The results and their numbering remain unchanged.
+
 \begin{thebibliography}{99}
 \bibitem{E}
 T.~F. Bloom, \href{https://www.erdosproblems.com/1154}{\emph{Erd\H os Problem 1154}},
@@ -1477,7 +1523,25 @@ binary interleaving}, \href{https://arxiv.org/abs/2608.18955}{arXiv:2608.18955}.
 Y.~Wang, \emph{Coanalytic subfields and bases of prescribed dimension},
 \href{https://arxiv.org/abs/2610.09707}{arXiv:2610.09707}.
 \bibitem{Yu}
-Y.~Yu, \emph{Erd\H os Problem 1154, chains of elementary subfields
-of prescribed Hausdorff dimension under $\operatorname{cov}(\mathcal M)=\mathfrak c$}, \href{https://aixiv.online/abs/2612.00764}{aiXiv:2612.00764}.
+Y.~Yu, \emph{Erd\H{o}s Problem 1154: Chains of Elementary
+Subfields of Prescribed Hausdorff Dimension under
+$\operatorname{cov}(\mathcal M)=\mathfrak c$},
+\href{https://doi.org/10.5281/zenodo.24730947}{Zenodo 24730947} (2026).
+Also indexed by \href{https://aixiv.online/abs/2612.00764}{aiXiv, record 2612.00764}.
+
+\bibitem{EV}
+P.~Erd\H{o}s and B.~Volkmann,
+\href{https://doi.org/10.1515/crll.1966.221.203}{\emph{Additive Gruppen mit vorgegebener Hausdorffscher Dimension}},
+J.~Reine Angew. Math. \textbf{221} (1966), 203--208.
+
+\bibitem{BouRing}
+J.~Bourgain,
+\href{https://doi.org/10.1007/s000390300008}{\emph{On the Erd\H{o}s--Volkmann and Katz--Tao ring conjectures}},
+Geom. Funct. Anal. \textbf{13} (2003), 334--365.
+
+\bibitem{BouSP}
+J.~Bourgain,
+\href{https://doi.org/10.1007/s11854-010-0028-x}{\emph{The discretized sum-product and projection theorems}},
+J.~Anal. Math. \textbf{112} (2010), 193--236.
 \end{thebibliography}
 \end{document}
