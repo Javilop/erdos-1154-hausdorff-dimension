@@ -55,7 +55,7 @@ intermediate Hausdorff dimension\par}
 {\large Javi Lopez\par}
 \vspace{3pt}
 {\small With OpenAI Codex \quad $\cdot$ \quad 22 December 2026,
-revised 25 December 2026 (v2.1)\par}
+revised 1 January 2027 (v2.1.1)\par}
 \end{center}
 \begin{abstract}
 We give a relative consistency proof that every subring of the reals has
@@ -633,15 +633,15 @@ and restricting to the nodes comparable with a node of $T$ gives a
 condition. These restrictions to stems of arbitrary finite length
 give the generic branch.
 
-Fix $\eta_n=1/(8(n+1))$. Write $U\le_n T$ if $U\subseteq T$,
+Fix $\eta_n=1/(8(n+1))$. For conditions $U,T\in\PP$, write $U\le_n T$ if $U\subseteq T$,
 the trees agree through height $n$, and for all surviving nodes
 $s$ at levels $k\ge n$ we have
 \begin{equation}\label{pure}
  \log\wt(\Succ_U(s))\ \ge\
  \min\bigl\{\log\wt(\Succ_T(s))-1,\ (1-\eta_n)B_k\bigr\}.
 \end{equation}
-We use this as a one-step requirement. Losses in repeated steps
-will be summed explicitly.
+We require \eqref{fullrate} separately from the one-step bound \eqref{pure}.
+Section~\ref{sec:fusion} sums the losses in the fusion argument.
 
 \begin{lemma}\label{one}
 If $T$ forces a name to take values in a fixed ground set, there is
@@ -1188,7 +1188,7 @@ The repository contains this article, its \LaTeX{} source, the
 finite lemmas and reproducible checks.\\[2pt]
 \href{\repo}{\texttt{github.com/Javilop/erdos-1154-hausdorff-dimension}}
 
-\section*{Changes in v2 and v2.1}
+\section*{Changes since v1}
 Version~1 is dated 22 December 2026 (repository commit
 \texttt{c6edf16}). Version~2 (commit \texttt{2ec1529}) makes the
 following changes, besides the date on the title page. They come
@@ -1244,6 +1244,9 @@ parameter box and enlarges it after the shear.
 \item Section~\ref{positive} requires a strict approximation, matching
 the definition of $E$.
 \end{itemize}
+
+Version~2.1.1 clarifies, following a referee comment at Erd\H{o}s
+Problem a Day, that $U\le_n T$ is a relation on conditions in $\PP$.
 
 \begin{thebibliography}{99}
 \bibitem{E}

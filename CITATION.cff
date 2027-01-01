@@ -5,16 +5,16 @@ authors:
   - family-names: Lopez
     given-names: Javi
 type: software
-version: "2.1.0"
+version: "2.1.1"
 license: MIT
 repository-code: "https://github.com/Javilop/erdos-1154-hausdorff-dimension"
-date-released: 2026-12-25
+date-released: 2027-01-01
 preferred-citation:
   type: unpublished
   title: "A model with no real subring of intermediate Hausdorff dimension"
   authors:
     - family-names: Lopez
       given-names: Javi
-  year: 2026
+  year: 2027
   url: "https://github.com/Javilop/erdos-1154-hausdorff-dimension/blob/main/paper.tex"
   license: CC-BY-4.0
